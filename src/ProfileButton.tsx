@@ -1,7 +1,7 @@
 import "./ProfileButton.css"
 
-export function ProfileButton(){
+export function ProfileButton({onClick} : {onClick : () => void}){
     return (
-        <button aria-label = "Profil" className ="profile-button"></button>
+        <button aria-label = "Profil" className ="profile-button" onClick={onClick}></button>
     )
 }
