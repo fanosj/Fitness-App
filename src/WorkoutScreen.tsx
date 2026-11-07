@@ -34,6 +34,16 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
         )
         setExerciseList(newExerciseList)
     }
+    function addSet(we : WorkoutExercise) {
+        const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise =>
+            (
+                we.id === exercise.id 
+                ? {...exercise, sets : [...exercise.sets,{id : Date.now(), weight : 0, reps : 0, done : false}]}
+                : exercise
+            )
+        )
+        setExerciseList(newExerciseList)
+    }
 
     return (
         !isOpen ?
@@ -47,7 +57,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
                     (
                         <ul>
                             {exerciseList.map((exercise) => (
-                                <ExerciseCard key={exercise.id} workoutExercise={exercise} onChange={updateSet}></ExerciseCard>
+                                <ExerciseCard key={exercise.id} onAdd={addSet} workoutExercise={exercise} onChange={updateSet}></ExerciseCard>
                             ))}
                         </ul>
                     )
