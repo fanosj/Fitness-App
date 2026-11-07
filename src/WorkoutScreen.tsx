@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { ExerciseCard } from "./ExerciseCard";
 import { MenuButton } from "./MenuButton";
-import type { WorkoutExercise } from "./models";
+import type { Exercise, WorkoutExercise } from "./models";
 import { ExercisePicker } from "./ExercisePicker";
 import { exerciseLibrary } from "./exercises";
 
@@ -10,6 +10,17 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
 
     const [exerciseList, setExerciseList] = useState<WorkoutExercise[]>([])
     const [isOpen, setIsOpen] = useState<boolean>(false)
+
+    function addExercise(e : Exercise) {
+        const newWorkoutExercise : WorkoutExercise = {id : Date.now(), exercise : e, sets : [{id : Date.now(), weight : 0, reps : 0, done : false}]}
+        const newExerciseList = [
+            ...exerciseList,
+            newWorkoutExercise
+        ]
+        setExerciseList(newExerciseList)
+        console.log(exerciseList)
+        setIsOpen(false)
+    }
 
     return (
         !isOpen ?
@@ -32,7 +43,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
             </div>
             :
             <div>
-                <ExercisePicker exercises={exerciseLibrary} onClose={() => setIsOpen(false)}></ExercisePicker>
+                <ExercisePicker exercises={exerciseLibrary} onClose={() => setIsOpen(false)} onAdd={addExercise}></ExercisePicker>
             </div>
     )
 }
