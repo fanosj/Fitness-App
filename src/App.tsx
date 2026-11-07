@@ -13,7 +13,7 @@ export function App() {
 		home: <HomeScreen onWorkout={() => setScreen("workout")} onStats={() => setScreen("stats")} onProfile={() => setScreen("profile")}></HomeScreen>,
 		workout: <WorkoutScreen onClick={() => setScreen("home")}></WorkoutScreen>,
 		stats: <StatsScreen onClick={() => setScreen("home")}></StatsScreen>,
-		profile: <ProfileScreen onClick={() => setScreen("home")}></ProfileScreen>
+		profile: <ProfileScreen onClick={() => setScreen("home")}></ProfileScreen>,
 	};
 
 	return (screens[screen]);
