@@ -1,9 +1,12 @@
 import { WorkoutSet } from "./models";
 
-export function SetRow({set, index} : {set : WorkoutSet, index : number}) {
+export function SetRow({set, index ,onChange} : {set : WorkoutSet, index : number, onChange : (ws: WorkoutSet) => void}) {
     return (
         <li>
-            {index + 1} {set.weight} kg {set.reps} ismétlés {set.done ? "✅" : "❌"}
+            {index + 1}. 
+            <input type = "number" onInput={(e) => onChange({...set, weight :Number(e.currentTarget.value) })} value = {set.weight}/> kg 
+            <input type = "number" onInput={(e) => onChange({...set, reps :Number(e.currentTarget.value) })} value = {set.reps}/> ismétlés 
+            <button onClick={() => onChange({...set, done : !set.done})}>{set.done ? "✅" : "❌"}</button>
         </li>
     )
 }

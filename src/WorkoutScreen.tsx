@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { ExerciseCard } from "./ExerciseCard";
 import { MenuButton } from "./MenuButton";
-import type { Exercise, WorkoutExercise } from "./models";
+import type { Exercise, WorkoutExercise, WorkoutSet } from "./models";
 import { ExercisePicker } from "./ExercisePicker";
 import { exerciseLibrary } from "./exercises";
 
@@ -18,8 +18,21 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
             newWorkoutExercise
         ]
         setExerciseList(newExerciseList)
-        console.log(exerciseList)
         setIsOpen(false)
+    }
+
+    function updateSet(ws : WorkoutSet){
+        const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise => 
+            ( 
+                {...exercise, sets: exercise.sets.map(set => (
+                    set.id === ws.id 
+                    ? ws
+                    : set
+                ))}
+
+            ) 
+        )
+        setExerciseList(newExerciseList)
     }
 
     return (
@@ -34,7 +47,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
                     (
                         <ul>
                             {exerciseList.map((exercise) => (
-                                <ExerciseCard key={exercise.id} workoutExercise={exercise}></ExerciseCard>
+                                <ExerciseCard key={exercise.id} workoutExercise={exercise} onChange={updateSet}></ExerciseCard>
                             ))}
                         </ul>
                     )
