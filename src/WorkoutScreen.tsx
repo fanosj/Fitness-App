@@ -11,8 +11,8 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
     const [exerciseList, setExerciseList] = useState<WorkoutExercise[]>([])
     const [isOpen, setIsOpen] = useState<boolean>(false)
 
-    function addExercise(e : Exercise) {
-        const newWorkoutExercise : WorkoutExercise = {id : Date.now(), exercise : e, sets : [{id : Date.now(), weight : 0, reps : 0, done : false}]}
+    function addExercise(exercise : Exercise) {
+        const newWorkoutExercise : WorkoutExercise = {id : Date.now(), exercise : exercise, sets : [{id : Date.now(), weight : 0, reps : 0, done : false}]}
         const newExerciseList = [
             ...exerciseList,
             newWorkoutExercise
@@ -21,26 +21,33 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
         setIsOpen(false)
     }
 
-    function updateSet(ws : WorkoutSet){
+    function changeSet(id : number ,workoutSet : WorkoutSet){
         const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise => 
             ( 
                 {...exercise, sets: exercise.sets.map(set => (
-                    set.id === ws.id 
-                    ? ws
+                    set.id === workoutSet.id 
+                    ? workoutSet
                     : set
                 ))}
-
             ) 
         )
         setExerciseList(newExerciseList)
     }
-    function addSet(we : WorkoutExercise) {
+    function addSet(workoutExercise : WorkoutExercise) {
         const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise =>
             (
-                we.id === exercise.id 
+                workoutExercise.id === exercise.id 
                 ? {...exercise, sets : [...exercise.sets,{id : Date.now(), weight : 0, reps : 0, done : false}]}
                 : exercise
             )
+        )
+        setExerciseList(newExerciseList)
+    }
+    function updateSet(id : number, func : (workoutExercise: WorkoutExercise) => WorkoutExercise) {
+        const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise => 
+            exercise.id === id 
+            ? func(exercise)
+            : exercise
         )
         setExerciseList(newExerciseList)
     }
@@ -57,7 +64,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
                     (
                         <ul>
                             {exerciseList.map((exercise) => (
-                                <ExerciseCard key={exercise.id} onAdd={addSet} workoutExercise={exercise} onChange={updateSet}></ExerciseCard>
+                                <ExerciseCard key={exercise.id} onAdd={addSet} workoutExercise={exercise} onChange={changeSet}></ExerciseCard>
                             ))}
                         </ul>
                     )

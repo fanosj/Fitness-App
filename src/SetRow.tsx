@@ -1,6 +1,6 @@
 import { WorkoutSet } from "./models";
 
-export function SetRow({set, index ,onChange} : {set : WorkoutSet, index : number, onChange : (ws: WorkoutSet) => void}) {
+export function SetRow({set, index ,onChange} : {set : WorkoutSet, index : number, onChange : (workoutSet: WorkoutSet) => void}) {
     return (
         <li>
             {index + 1}. 

@@ -1,7 +1,7 @@
 import { MenuButton } from "./MenuButton";
 import { Exercise } from "./models";
 
-export function ExercisePicker({exercises, onClose, onAdd}:{exercises: Exercise[], onClose : () => void, onAdd : (e : Exercise) => void}){
+export function ExercisePicker({exercises, onClose, onAdd}:{exercises: Exercise[], onClose : () => void, onAdd : (exercise : Exercise) => void}){
     return (
         <div>
             <MenuButton name = "Vissza" onClick={onClose}></MenuButton>
