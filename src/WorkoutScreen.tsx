@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { ExerciseCard } from "./ExerciseCard";
 import { MenuButton } from "./MenuButton";
 import type { Exercise, WorkoutExercise, WorkoutSet } from "./models";
@@ -6,10 +6,16 @@ import { ExercisePicker } from "./ExercisePicker";
 import { exerciseLibrary } from "./exercises";
 
 
-export function WorkoutScreen({ onClick }: { onClick: () => void }) {
+export function WorkoutScreen({ onClick, exerciseList, onExerciseListChange }: { onClick: () => void, exerciseList: WorkoutExercise[], onExerciseListChange: (workoutExercises : WorkoutExercise[]) =>void }) {
 
-    const [exerciseList, setExerciseList] = useState<WorkoutExercise[]>([])
     const [isOpen, setIsOpen] = useState<boolean>(false)
+    const [seconds, setSeconds] = useState<number>(0)
+    useEffect(() =>
+        {
+            const interval = setInterval(() => setSeconds(prev => prev + 1), 1000)
+            return () => clearInterval(interval)   
+        }, []
+    )
 
     function addExercise(exercise: Exercise) {
         const newWorkoutExercise: WorkoutExercise = { id: Date.now(), exercise: exercise, sets: [{ id: Date.now(), weight: 0, reps: 0, done: false }] }
@@ -17,7 +23,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
             ...exerciseList,
             newWorkoutExercise
         ]
-        setExerciseList(newExerciseList)
+        onExerciseListChange(newExerciseList)
         setIsOpen(false)
     }
     function updateSet(workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) {
@@ -35,7 +41,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
                 ? func(exercise)
                 : exercise
         )
-        setExerciseList(newExerciseList)
+        onExerciseListChange(newExerciseList)
     }
 
     return (
@@ -56,6 +62,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
                     )
                 }
                 <MenuButton name="Új feladat" onClick={() => setIsOpen(true)}></MenuButton>
+                <p>Edzés időtartama: {seconds}</p>
             </div>
             :
             <div>
