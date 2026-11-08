@@ -11,8 +11,8 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
     const [exerciseList, setExerciseList] = useState<WorkoutExercise[]>([])
     const [isOpen, setIsOpen] = useState<boolean>(false)
 
-    function addExercise(exercise : Exercise) {
-        const newWorkoutExercise : WorkoutExercise = {id : Date.now(), exercise : exercise, sets : [{id : Date.now(), weight : 0, reps : 0, done : false}]}
+    function addExercise(exercise: Exercise) {
+        const newWorkoutExercise: WorkoutExercise = { id: Date.now(), exercise: exercise, sets: [{ id: Date.now(), weight: 0, reps: 0, done: false }] }
         const newExerciseList = [
             ...exerciseList,
             newWorkoutExercise
@@ -20,34 +20,20 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
         setExerciseList(newExerciseList)
         setIsOpen(false)
     }
-
-    function changeSet(id : number ,workoutSet : WorkoutSet){
-        const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise => 
-            ( 
-                {...exercise, sets: exercise.sets.map(set => (
-                    set.id === workoutSet.id 
-                    ? workoutSet
-                    : set
-                ))}
-            ) 
-        )
-        setExerciseList(newExerciseList)
+    function updateSet(workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) {
+        updateExercise(workoutExercise.id, (exerciseToChange) => ({...exerciseToChange, sets : exerciseToChange.sets.map(set => set.id === workoutSet.id ? workoutSet : set)}))
     }
-    function addSet(workoutExercise : WorkoutExercise) {
-        const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise =>
-            (
-                workoutExercise.id === exercise.id 
-                ? {...exercise, sets : [...exercise.sets,{id : Date.now(), weight : 0, reps : 0, done : false}]}
+    function addSet(workoutExercise: WorkoutExercise) {
+        updateExercise(workoutExercise.id, (exerciseToChange) => ({...exerciseToChange, sets : [...exerciseToChange.sets, {id : Date.now(), weight : 0, reps : 0, done: false }]}))
+    }
+    function deleteSet(workoutExercise: WorkoutExercise, workoutSet : WorkoutSet) {
+        updateExercise(workoutExercise.id, (exerciseToChange) => ({...exerciseToChange, sets : exerciseToChange.sets.filter( set => set.id !== workoutSet.id)}))
+    }
+    function updateExercise(id: number, func: (exerciseToChange: WorkoutExercise) => WorkoutExercise) {
+        const newExerciseList: WorkoutExercise[] = exerciseList.map(exercise =>
+            exercise.id === id
+                ? func(exercise)
                 : exercise
-            )
-        )
-        setExerciseList(newExerciseList)
-    }
-    function updateSet(id : number, func : (workoutExercise: WorkoutExercise) => WorkoutExercise) {
-        const newExerciseList : WorkoutExercise[] = exerciseList.map(exercise => 
-            exercise.id === id 
-            ? func(exercise)
-            : exercise
         )
         setExerciseList(newExerciseList)
     }
@@ -64,7 +50,7 @@ export function WorkoutScreen({ onClick }: { onClick: () => void }) {
                     (
                         <ul>
                             {exerciseList.map((exercise) => (
-                                <ExerciseCard key={exercise.id} onAdd={addSet} workoutExercise={exercise} onChange={changeSet}></ExerciseCard>
+                                <ExerciseCard key={exercise.id} onDelete={deleteSet} onAdd={addSet} workoutExercise={exercise} onSetChange={updateSet}></ExerciseCard>
                             ))}
                         </ul>
                     )
