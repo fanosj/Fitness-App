@@ -1,5 +1,5 @@
 import { Timer } from "./Timer";
-
+import "./WorkoutDataPanel.css"
 export function WorkoutDataPanel({
   startTime,
   onDiscardWorkout,
@@ -10,11 +10,11 @@ export function WorkoutDataPanel({
   onBackToWorkout : () => void;
 }) {
   return (
-    <div>
-      <button onClick={onBackToWorkout}>
-        Folyamatba lévő edzés <Timer startTime={startTime}></Timer>
+    <div className={"workout-panel"}>
+      <button className={"workout-panel__resume"} onClick={onBackToWorkout}>
+        Folyamatban lévő edzés <Timer startTime={startTime}></Timer>
       </button>
-      <button onClick={onDiscardWorkout}>Edzés Elvetése</button>
+      <button className = {"workout-panel__discard"} onClick={onDiscardWorkout}>Edzés elvetése</button>
     </div>
   );
 }

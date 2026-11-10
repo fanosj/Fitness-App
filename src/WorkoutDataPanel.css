@@ -1,0 +1,64 @@
+/* A képernyő aljához tapadó doboz, a két gomb egy sorban */
+.workout-panel {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px;
+    background: #1f2937;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Bal oldali, széles gomb: kitölti a maradék helyet, beleolvad a dobozba */
+.workout-panel__resume {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: #d1d5db;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.workout-panel__resume:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* A Timer által kiírt idő: nagyobb és hangsúlyosabb */
+.workout-panel__resume span {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums; /* ne ugráljon a szélessége, ahogy változnak a számjegyek */
+}
+
+/* Jobb oldali, kisebb, piros gomb */
+.workout-panel__discard {
+    flex-shrink: 0;
+
+    padding: 10px 14px;
+    background: #dc2626;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.workout-panel__discard:hover {
+    background: #b91c1c;
+}
