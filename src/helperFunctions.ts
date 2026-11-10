@@ -2,6 +2,13 @@ function numberPad(num : number) {
     return String(num).padStart(2, "0");
 }
 
+export function duration(startTime: number | null, endTime : number) {
+    if(startTime === null) {
+        return 0
+    }
+    return endTime - startTime
+}
+
 export function formatDuration(startTime : number | null, endTime : number){
     if (startTime === null) 
         return "0:00:00"

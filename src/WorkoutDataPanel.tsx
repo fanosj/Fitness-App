@@ -20,7 +20,7 @@ export function WorkoutDataPanel({
       <button className={"workout-panel__discard"} onClick={() => setIsDialogOpen(true)}>
         Edzés elvetése
       </button>
-      {isDialogOpen && <ConfirmDialog text = "Biztosan elveted az edzést?" onCancel={() => setIsDialogOpen(false)} onConfirm={onDiscardWorkout}></ConfirmDialog>}
+      {isDialogOpen && <ConfirmDialog text = "Biztosan elveted az edzést?" onCancel={() => setIsDialogOpen(false)} onConfirm={() => {setIsDialogOpen(false); onDiscardWorkout()}}></ConfirmDialog>}
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { HomeScreen } from "./HomeScreen";
 import { WorkoutScreen } from "./WorkoutScreen";
 import { StatsScreen } from "./StatsScreen";
 import { ProfileScreen } from "./ProfileScreen";
-import { WorkoutExercise } from "./models";
+import { Workout, WorkoutExercise } from "./models";
+import { duration } from "./helperFunctions";
 
 type Screen = "home" | "workout" | "stats" | "profile";
 
@@ -19,14 +20,21 @@ export function App() {
     if(myExerciseList === null) return []
     return JSON.parse(myExerciseList)
   });
+  const [workoutList, setWorkoutList] = useState<Workout[]>(() => {
+    const myWorkoutList = localStorage.getItem("workoutList")
+    if(myWorkoutList === null) return []
+    return JSON.parse(myWorkoutList)
+  })
 
   function discardWorkout(){
     setStartTime(null);
     setExerciseList([]);
   }
   function finishWorkout() {
-    setStartTime(null);
+    if(startTime === null) return
+    setWorkoutList([...workoutList, {id : Date.now(), workoutExercises : exerciseList, duration : duration(startTime, Date.now()), start : startTime}])
     setExerciseList([]);
+    setStartTime(null);
     setScreen("home");
   }
 
@@ -37,6 +45,10 @@ export function App() {
   useEffect(() => {
     localStorage.setItem("startTime", JSON.stringify(startTime))
   }, [startTime])
+
+  useEffect(() => {
+    localStorage.setItem("workoutList", JSON.stringify(workoutList))
+  }, [workoutList])
 
   const screens = {
     home: (

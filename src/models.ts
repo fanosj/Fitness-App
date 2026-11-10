@@ -15,3 +15,9 @@ export interface WorkoutExercise {
     exercise : Exercise;
     sets : WorkoutSet[];
 } 
+export interface Workout {
+    id : number;
+    workoutExercises : WorkoutExercise[];
+    duration : number;
+    start : number 
+}

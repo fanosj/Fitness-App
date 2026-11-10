@@ -91,7 +91,7 @@ export function WorkoutScreen({
       ></MenuButton>
       <Timer startTime={startTime}></Timer>
       <button onClick={() => setIsDialogOpen(true)}>Edzés befejezése</button>
-      {isDialogOpen && <ConfirmDialog text="Biztosan befejezed az edzést?" onConfirm={onFinishWorkout} onCancel={() => setIsDialogOpen(false)}></ConfirmDialog>}
+      {isDialogOpen && <ConfirmDialog text="Biztosan befejezed az edzést?" onConfirm={() => {setIsDialogOpen(false);onFinishWorkout()}} onCancel={() => setIsDialogOpen(false)}></ConfirmDialog>}
     </div>
   ) : (
     <div>
