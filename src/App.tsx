@@ -12,12 +12,14 @@ export function App() {
   const [startTime, setStartTime] = useState<number | null>(null);
   const [exerciseList, setExerciseList] = useState<WorkoutExercise[]>([]);
 
-  function EndWorkout() {
-    if (confirm("Biztos be akarod fejezni az edzést?")) {
-      setStartTime(null);
-      setExerciseList([]);
-      setScreen("home");
-    }
+  function discardWorkout(){
+    setStartTime(null);
+    setExerciseList([]);
+  }
+  function finishWorkout() {
+    setStartTime(null);
+    setExerciseList([]);
+    setScreen("home");
   }
 
   const screens = {
@@ -29,6 +31,8 @@ export function App() {
         }}
         onStats={() => setScreen("stats")}
         onProfile={() => setScreen("profile")}
+        startTime={startTime}
+        onDiscardWorkout={discardWorkout}
       ></HomeScreen>
     ),
     workout: (
@@ -37,7 +41,7 @@ export function App() {
         onExerciseListChange={setExerciseList}
         onClick={() => setScreen("home")}
         startTime={startTime}
-        onEndWorkout={EndWorkout}
+        onFinishWorkout={finishWorkout}
       ></WorkoutScreen>
     ),
     stats: <StatsScreen onClick={() => setScreen("home")}></StatsScreen>,

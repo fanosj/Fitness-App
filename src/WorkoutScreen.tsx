@@ -1,30 +1,25 @@
-import { useEffect, useState } from "preact/hooks";
+import { useState } from "preact/hooks";
 import { ExerciseCard } from "./ExerciseCard";
 import { MenuButton } from "./MenuButton";
 import type { Exercise, WorkoutExercise, WorkoutSet } from "./models";
 import { ExercisePicker } from "./ExercisePicker";
 import { exerciseLibrary } from "./exercises";
-import { formatDuration } from "./helperFunctions";
+import { Timer } from "./Timer";
 
 export function WorkoutScreen({
   onClick,
   exerciseList,
   onExerciseListChange,
   startTime,
-  onEndWorkout
+  onFinishWorkout
 }: {
   onClick: () => void;
   exerciseList: WorkoutExercise[];
   onExerciseListChange: (workoutExercises: WorkoutExercise[]) => void;
   startTime: number | null;
-  onEndWorkout : () => void
+  onFinishWorkout : () => void
 }) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [now, setNow] = useState<number>(Date.now());
-  useEffect(() => {
-    const interval = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   function addExercise(exercise: Exercise) {
     const newWorkoutExercise: WorkoutExercise = {
@@ -92,8 +87,8 @@ export function WorkoutScreen({
         name="Új feladat"
         onClick={() => setIsOpen(true)}
       ></MenuButton>
-      <p>Edzés időtartama: {formatDuration(startTime, now)}</p>
-      <button onClick={onEndWorkout}>
+      <Timer startTime={startTime}></Timer>
+      <button onClick={onFinishWorkout}>
         Edzés befejezése
       </button>
     </div>
