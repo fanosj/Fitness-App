@@ -5,21 +5,23 @@ import type { Exercise, WorkoutExercise, WorkoutSet } from "./models";
 import { ExercisePicker } from "./ExercisePicker";
 import { exerciseLibrary } from "./exercises";
 import { Timer } from "./Timer";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 export function WorkoutScreen({
   onClick,
   exerciseList,
   onExerciseListChange,
   startTime,
-  onFinishWorkout
+  onFinishWorkout,
 }: {
   onClick: () => void;
   exerciseList: WorkoutExercise[];
   onExerciseListChange: (workoutExercises: WorkoutExercise[]) => void;
   startTime: number | null;
-  onFinishWorkout : () => void
+  onFinishWorkout: () => void;
 }) {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
 
   function addExercise(exercise: Exercise) {
     const newWorkoutExercise: WorkoutExercise = {
@@ -88,9 +90,8 @@ export function WorkoutScreen({
         onClick={() => setIsOpen(true)}
       ></MenuButton>
       <Timer startTime={startTime}></Timer>
-      <button onClick={onFinishWorkout}>
-        Edzés befejezése
-      </button>
+      <button onClick={() => setIsDialogOpen(true)}>Edzés befejezése</button>
+      {isDialogOpen && <ConfirmDialog text="Biztosan befejezed az edzést?" onConfirm={onFinishWorkout} onCancel={() => setIsDialogOpen(false)}></ConfirmDialog>}
     </div>
   ) : (
     <div>

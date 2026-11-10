@@ -1,0 +1,68 @@
+/* Overlay: az egész képernyőt lefedi, így a mögötte lévő gombok nem kattinthatók */
+.confirm-dialog {
+    position: fixed;
+    inset: 0; /* top, right, bottom, left: 0 egyszerre */
+    z-index: 100; /* minden más fölé kerüljön, a workout-panel fölé is */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* A középen lévő doboz */
+.confirm-dialog__box {
+    width: 100%;
+    max-width: 360px;
+
+    padding: 20px;
+    background: #1f2937;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+}
+
+.confirm-dialog__text {
+    margin: 0 0 20px;
+    font-size: 17px;
+    text-align: center;
+}
+
+/* A két gomb egymás mellett, egyforma szélességben */
+.confirm-dialog__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.confirm-dialog__cancel,
+.confirm-dialog__confirm {
+    flex: 1;
+
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Mégse: semleges, szürke */
+.confirm-dialog__cancel {
+    background: #374151;
+    color: #e5e7eb;
+}
+
+.confirm-dialog__cancel:hover {
+    background: #4b5563;
+}
+
+/* Igen: piros, mint az elvetés gomb, mert visszafordíthatatlan művelet */
+.confirm-dialog__confirm {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.confirm-dialog__confirm:hover {
+    background: #b91c1c;
+}
