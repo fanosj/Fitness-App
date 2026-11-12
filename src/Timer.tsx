@@ -8,6 +8,6 @@ export function Timer({startTime}: {startTime : number |null}) {
         return () => clearInterval(interval);
       }, []);
     return (
-        <span>{formatDuration(startTime, now)}</span>
+        startTime !== null && <span>{formatDuration(startTime, now)}</span>
     )
 }

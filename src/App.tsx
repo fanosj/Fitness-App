@@ -48,7 +48,7 @@ export function App() {
         onFinishWorkout={finishWorkout}
       ></WorkoutScreen>
     ),
-    stats: <StatsScreen onClick={() => setScreen("home")}></StatsScreen>,
+    stats: <StatsScreen workoutList = {workoutList} onClick={() => setScreen("home")}></StatsScreen>,
     profile: <ProfileScreen onClick={() => setScreen("home")}></ProfileScreen>,
   };
 

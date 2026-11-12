@@ -1,20 +1,41 @@
-function numberPad(num : number) {
-    return String(num).padStart(2, "0");
+import { Workout, Point } from "./models";
+
+function numberPad(num: number) {
+  return String(num).padStart(2, "0");
 }
 
-export function duration(startTime: number | null, endTime : number) {
-    if(startTime === null) {
-        return 0
-    }
-    return endTime - startTime
+export function duration(startTime: number, endTime: number) {
+  return endTime - startTime;
 }
 
-export function formatDuration(startTime : number | null, endTime : number){
-    if (startTime === null) 
-        return "0:00:00"
-    const time = (endTime - startTime) / 1000
-    const hour = Math.floor(time/3600)
-    const minute = Math.floor(time/60 %60)
-    const second = Math.floor(time %60)
-    return `${hour}:${numberPad(minute)}:${numberPad(second)}`;
+export function format(duration: number) {
+  const time = duration / 1000;
+  const hour = Math.floor(time / 3600);
+  const minute = Math.floor((time / 60) % 60);
+  const second = Math.floor(time % 60);
+  return `${hour}:${numberPad(minute)}:${numberPad(second)}`;
+}
+export function formatDuration(startTime: number, endTime: number) {
+  const time = (endTime - startTime) / 1000;
+  const hour = Math.floor(time / 3600);
+  const minute = Math.floor((time / 60) % 60);
+  const second = Math.floor(time % 60);
+  return `${hour}:${numberPad(minute)}:${numberPad(second)}`;
+}
+export function getPointsForExercise(id: number, workoutList: Workout[]) :Point[] {
+  return workoutList
+    .map((workout) => {
+      const found = workout.workoutExercises
+        .find((workoutExercise) => workoutExercise.exercise.id === id)
+        ?.sets.map((set) => set.weight);
+      if (found !== undefined && found.length > 0) {
+        return {
+          id: Date.now(),
+          date: workout.start,
+          weight: Math.max(...found),
+        };
+      }
+      return undefined;
+    })
+    .filter((point) => point !== undefined);
 }

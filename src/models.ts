@@ -21,3 +21,8 @@ export interface Workout {
     duration : number;
     start : number 
 }
+export interface Point {
+    id : number;
+    date : number;
+    weight : number;
+}
