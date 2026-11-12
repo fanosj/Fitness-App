@@ -1,0 +1,64 @@
+/* A grafikon "kártyája": sötét doboz, mint a WorkoutDataPanel */
+.progress-chart {
+    display: block;
+    box-sizing: border-box;
+    max-width: 600px;
+    margin: 16px auto;
+    padding: 16px;
+    background: #1f2937;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+    /* a vászon szélén futó vonal ne vágódjon le félig */
+    overflow: visible;
+}
+
+/* Maga a vonal */
+.progress-chart__line {
+    fill: none;
+    stroke: #3b82f6;
+    stroke-width: 3px;
+    stroke-linejoin: round; /* lekerekített töréspontok */
+    stroke-linecap: round; /* lekerekített végek */
+
+    /* a vonal vastagsága ne nőjön/zsugorodjon az ablakmérettel */
+    vector-effect: non-scaling-stroke;
+}
+
+/* A pöttyök az egyes edzéseknél: kék kitöltés, a kártya színével megegyező
+   körvonal, így úgy tűnik, mintha "kivágnák" a vonalat maguk körül */
+.progress-chart__point {
+    fill: #3b82f6;
+    stroke: #1f2937;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Az "nincs elég adat" szöveg */
+.progress-chart__empty {
+    max-width: 600px;
+    margin: 16px auto;
+    padding: 16px;
+    color: #6b7280;
+    text-align: center;
+    border: 2px dashed #d1d5db;
+    border-radius: 14px;
+}
+
+/* Tengelyfeliratok (dátumok, súlyok): kicsi, halványszürke szöveg.
+   A font-size itt viewBox-egységben értendő (a 300x150-es rajzhoz képest),
+   ezért kell ilyen kicsi szám. */
+.progress-chart__label {
+    fill: #9ca3af;
+    font-size: 8px;
+    font-family: system-ui, sans-serif;
+    dominant-baseline: middle; /* az y a szöveg közepére essen, ne az aljára */
+}
+
+/* Vízszintes rácsvonalak a súlyértékeknél: halvány, szaggatott */
+.progress-chart__grid {
+    stroke: #374151;
+    stroke-width: 1px;
+    stroke-dasharray: 4 4; /* 4 egység vonal, 4 egység szünet */
+    vector-effect: non-scaling-stroke;
+}
