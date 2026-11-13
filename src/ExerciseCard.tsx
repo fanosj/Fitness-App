@@ -2,17 +2,19 @@ import { WorkoutExercise, WorkoutSet} from "./models";
 import { SetRow } from "./SetRow";
 import "./ExerciseCard.css";
 
-export function ExerciseCard({workoutExercise, onSetChange, onAdd, onDelete} : {
+export function ExerciseCard({workoutExercise, onSetChange, onAdd, onDelete, onRemoveExercise} : {
     workoutExercise: WorkoutExercise,
     onSetChange : (workoutExercise: WorkoutExercise, workoutSet : WorkoutSet) => void,
     onAdd : (workoutExercise : WorkoutExercise) => void,
     onDelete : (workoutExercise: WorkoutExercise, workoutSet : WorkoutSet) => void
+    onRemoveExercise : (workoutExercise : WorkoutExercise) => void
 }){
     return (
         <li className="exercise-card">
             <div className="exercise-card__header">
                 <span className="icon exercise-card__avatar" aria-hidden="true">fitness_center</span>
                 <h3 className="exercise-card__title">{workoutExercise.exercise.name}</h3>
+                <button className="exercise-card__remove" aria-label="Gyakorlat törlése" onClick = {() => onRemoveExercise(workoutExercise)}><span className="icon" aria-hidden = "true">delete</span></button>
             </div>
             <div className="set-grid set-grid--head" aria-hidden="true">
                 <span>Sorozat</span>

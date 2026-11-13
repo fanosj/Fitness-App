@@ -1,0 +1,103 @@
+/* Sötét, áttetsző réteg az egész képernyőn: a gyakorlatlista halványan
+   látszik mögötte. A panel alulról jön fel ("bottom sheet", mint a Hevyben). */
+.muscle-picker {
+    position: fixed;
+    inset: 0;
+    z-index: 50; /* a fejléc fölé, de a ConfirmDialog (100) alá */
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.55);
+    animation: muscle-picker-fade 0.15s ease-out;
+}
+
+/* A felcsúszó panel */
+.muscle-picker__sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 70vh;
+    overflow-y: auto; /* ha sok izom van, a panelen belül lehessen görgetni */
+
+    padding: 20px 16px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
+    animation: muscle-picker-slide 0.2s ease-out;
+}
+
+.muscle-picker__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.muscle-picker__title {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Bezáró gomb: kék, mint a „Befejezés” */
+.muscle-picker__done {
+    padding: 8px 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.muscle-picker__done:hover {
+    background: var(--accent-hover);
+}
+
+/* Az izomcsoport-gombok egymás mellett, ha nem fér ki, új sorba törnek */
+.muscle-picker__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Egy izomcsoport "chip": lekerekített, szürke */
+.muscle-picker__chip {
+    padding: 8px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px; /* teljesen kerek végek */
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.muscle-picker__chip:hover {
+    background: var(--surface-3);
+}
+
+/* Kiválasztott izomcsoport: teli kék, mint a fő gombok (Edzés indítása, Új feladat),
+   így első ránézésre látszik, mi van bekapcsolva */
+.muscle-picker__chip--active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.muscle-picker__chip--active:hover {
+    background: var(--accent-hover);
+}
+
+@keyframes muscle-picker-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes muscle-picker-slide {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

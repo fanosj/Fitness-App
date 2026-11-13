@@ -1,3 +1,81 @@
+/* Kereső sáv a fejléc alatt: balra a mező, jobbra a szűrő gomb.
+   Görgetéskor a fejléc alá tapad, hogy a kereső mindig elérhető legyen. */
+.picker-toolbar {
+    position: sticky;
+    top: 60px; /* a fejléc magassága */
+    z-index: 9;
+
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px 12px;
+    padding: 4px 16px 12px;
+    background: var(--bg);
+}
+
+/* A keresőmező "doboza": a nagyító ikon és az input együtt.
+   A <label> miatt az ikonra kattintva is a mezőbe kerül a kurzor. */
+.picker-search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+
+    padding: 0 12px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    cursor: text;
+}
+
+/* Ha a mezőben van a kurzor, kék keretet kap az egész doboz */
+.picker-search:focus-within {
+    border-color: var(--accent);
+}
+
+.picker-search .icon {
+    font-size: 20px;
+}
+
+.picker-search__input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.picker-search__input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Szűrő gomb a kereső mellett */
+.picker-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+
+    padding: 0 14px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.picker-filter:hover {
+    background: var(--surface-3);
+}
+
+.picker-filter .icon {
+    font-size: 20px;
+}
+
 /* Gyakorlatlista: sorok vékony elválasztóval, mint egy telefonos lista */
 .picker-list {
     background: var(--surface);

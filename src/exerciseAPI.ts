@@ -59,7 +59,7 @@ export function toExercise(data : result): Exercise{
     return {
         id : data.id,
         name : data.translations.find(t => t.language === 2)?.name ?? "no name found",
-        muscleGroups : data.muscles.map(m => m.name_en),
+        muscleGroups : data.muscles.map(m => m.name_en || m.name),
         secondaryMuscleGroups : data.muscles_secondary.map(m => m.name_en),
         category : data.category.name,
         equipment : data.equipment.map(eq => eq.name),

@@ -27,9 +27,33 @@
 
 /* A gyakorlat neve kékkel, mint a Hevyben */
 .exercise-card__title {
+    flex: 1; /* kitölti a helyet, így a törlés gomb a jobb szélre kerül */
     color: var(--accent);
     font-size: 16px;
     font-weight: 600;
+}
+
+/* Gyakorlat törlése: kerek, halvány kuka a fejléc jobb szélén, hoverre piros
+   (ugyanúgy viselkedik, mint a sorozat törlése, csak kicsit nagyobb) */
+.exercise-card__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--text-muted);
+    transition: background 0.15s, color 0.15s;
+}
+
+.exercise-card__remove:hover {
+    background: rgba(239, 68, 68, 0.14);
+    color: var(--danger);
 }
 
 /* „Sorozat hozzáadása” gomb a kártya alján */
@@ -118,7 +142,6 @@
     border-radius: 8px;
     font-weight: 600;
     text-align: center;
-    -moz-appearance: textfield; /* Firefox: ne legyenek nyilak */
 }
 
 .set-row__input:focus {
@@ -126,7 +149,6 @@
     border-color: var(--accent);
 }
 
-/* Chrome / Safari: ne legyenek fel-le nyilak a szám mezőben */
 .set-row__input::-webkit-outer-spin-button,
 .set-row__input::-webkit-inner-spin-button {
     -webkit-appearance: none;

@@ -35,6 +35,11 @@ export function WorkoutScreen({
     onExerciseListChange(newExerciseList);
     setIsOpen(false);
   }
+
+  function deleteExercise(workoutExercise : WorkoutExercise) {
+    return onExerciseListChange( exerciseList.filter(item => item.id !== workoutExercise.id))
+  }
+
   function updateSet(workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) {
     updateExercise(workoutExercise.id, (exerciseToChange) => ({
       ...exerciseToChange,
@@ -95,6 +100,7 @@ export function WorkoutScreen({
               onAdd={addSet}
               workoutExercise={exercise}
               onSetChange={updateSet}
+              onRemoveExercise={deleteExercise}
             ></ExerciseCard>
           ))}
         </ul>
@@ -114,7 +120,7 @@ export function WorkoutScreen({
       <ExercisePicker
         exercises={exerciseLibrary}
         onClose={() => setIsOpen(false)}
-        onAdd={addExercise}
+        onSelect={addExercise}
       ></ExercisePicker>
     </div>
   );
