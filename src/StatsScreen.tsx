@@ -1,16 +1,26 @@
+import { useState } from "preact/hooks";
 import { format, getPointsForExercise } from "./helperFunctions";
 import { MenuButton } from "./MenuButton";
-import { Workout } from "./models";
+import { Exercise, Workout, WorkoutExercise } from "./models";
 import { ProgressChart } from "./ProgressChart";
 import "./StatsScreen.css";
+import { ExercisePicker } from "./ExercisePicker";
 
 export function StatsScreen({
   onClick,
   workoutList,
+  exercises
 }: {
   onClick: () => void;
   workoutList: Workout[];
+  exercises : Exercise[]
 }) {
+  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [choice, setChoice] = useState<Exercise | null>(null)
+  function onSelect(exercise : Exercise) {
+    setChoice(exercise)
+    setIsOpen(false)
+  }
   return (
     <div className="screen">
       <header className="screen-header">
@@ -18,7 +28,12 @@ export function StatsScreen({
         <h1 className="screen-header__title">Statisztika</h1>
       </header>
       <h2 className="section-title">Fejlődés</h2>
-      <ProgressChart points={getPointsForExercise(1, workoutList)}></ProgressChart>
+      <button className="stats-select" onClick={() => setIsOpen(!isOpen)}>
+        <span className="icon stats-select__icon" aria-hidden="true">fitness_center</span>
+        <span className="stats-select__label">Válassz feladatot</span>
+        <span className="icon" aria-hidden="true">expand_more</span>
+      </button>
+      {choice !== null && <ProgressChart points={getPointsForExercise(choice.id, workoutList)}></ProgressChart>}
       <h2 className="section-title">Korábbi edzések</h2>
       {workoutList.length === 0 ? (
         <div className="empty-state">
@@ -26,6 +41,7 @@ export function StatsScreen({
           <p>Még nincs befejezett edzésed</p>
         </div>
       ) : (
+        //érdemes e külön komponensbe tenni ezt?
         <ul className="history-list">
           {workoutList.map((workout, index) => (
             <li className="history-item" key={workout.id}>
@@ -43,6 +59,11 @@ export function StatsScreen({
             </li>
           ))}
         </ul>
+      )}
+      {isOpen && (
+        <div className="stats-picker-overlay">
+          <ExercisePicker exercises={exercises} onClose={() => setIsOpen(!isOpen)} onSelect={onSelect}></ExercisePicker>
+        </div>
       )}
     </div>
   );
