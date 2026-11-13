@@ -2,6 +2,10 @@ export interface Exercise {
     id : number;
     name : string;
     muscleGroups : string[];
+    secondaryMuscleGroups : string[]
+    category : string;
+    equipment : string[];
+    pictureUrl : string | null;
 }
 export interface WorkoutSet {
     id : number;
