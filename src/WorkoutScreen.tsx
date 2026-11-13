@@ -3,7 +3,6 @@ import { ExerciseCard } from "./ExerciseCard";
 import { MenuButton } from "./MenuButton";
 import type { Exercise, WorkoutExercise, WorkoutSet } from "./models";
 import { ExercisePicker } from "./ExercisePicker";
-import { exerciseLibrary } from "./exercises";
 import { Timer } from "./Timer";
 import { ConfirmDialog } from "./ConfirmDialog";
 
@@ -13,12 +12,14 @@ export function WorkoutScreen({
   onExerciseListChange,
   startTime,
   onFinishWorkout,
+  exerciseLibrary
 }: {
   onClick: () => void;
   exerciseList: WorkoutExercise[];
   onExerciseListChange: (workoutExercises: WorkoutExercise[]) => void;
   startTime: number | null;
   onFinishWorkout: () => void;
+  exerciseLibrary : Exercise[];
 }) {
   const [isOpen, setIsOpen] = useState<boolean>(false)
   const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)

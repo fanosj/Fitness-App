@@ -1,7 +1,7 @@
 import { Exercise } from "./models"
 
 export async function loadExercises() : Promise<APIdata>{
-    const response = await fetch("https://wger.de/api/v2/exerciseinfo/?limit=3")
+    const response = await fetch("https://wger.de/api/v2/exerciseinfo/?limit=1000")
     if(!response.ok) {
         throw new Error("Hiba: " + response.status)
     }
@@ -48,7 +48,7 @@ interface image {
     id : number
     exercise : number
     image : string
-    thumbnails : thumbnail
+    thumbnails : thumbnail | null
     is_main : boolean
 }
 interface thumbnail {
@@ -63,6 +63,6 @@ export function toExercise(data : result): Exercise{
         secondaryMuscleGroups : data.muscles_secondary.map(m => m.name_en),
         category : data.category.name,
         equipment : data.equipment.map(eq => eq.name),
-        pictureUrl : data.images.find(i => i.is_main)?.thumbnails.medium ?? null
+        pictureUrl : data.images.find(i => i.is_main)?.thumbnails?.medium ?? null
     }
 }

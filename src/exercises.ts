@@ -1,6 +1,31 @@
-import { APIdata, loadExercises, toExercise } from "./exerciseAPI";
-import { Exercise, WorkoutSet } from "./models";
+import { Exercise} from "./models";
 
-const data = await loadExercises()
-export const exerciseLibrary = data.results.map(toExercise)
-console.log(exerciseLibrary)
+export const defaultExerciseLibrary : Exercise[] = [
+      {
+    id: 73,
+    name: "Bench Press",
+    category: "Chest",
+    muscleGroups: ["Chest"],
+    secondaryMuscleGroups: ["Shoulders", "Triceps"],
+    equipment: ["Barbell", "Bench"],
+    pictureUrl : null
+  },
+  {
+    id: 91,
+    name: "Biceps Curls With Barbell",
+    category: "Arms",
+    muscleGroups: ["Biceps"],
+    secondaryMuscleGroups: ["Brachialis"],
+    equipment: ["Barbell"],
+    pictureUrl : null
+  },
+  {
+    id: 475,
+    name: "Pull-ups",
+    category: "Back",
+    muscleGroups: ["Lats"],
+    secondaryMuscleGroups: ["Shoulders", "Biceps", "Trapezius"],
+    equipment: ["Pull-up bar"],
+    pictureUrl : null
+  },
+]
