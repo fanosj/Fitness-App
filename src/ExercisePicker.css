@@ -1,0 +1,49 @@
+/* Gyakorlatlista: sorok vékony elválasztóval, mint egy telefonos lista */
+.picker-list {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.picker-list li + li {
+    border-top: 1px solid var(--border);
+}
+
+.picker-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 14px;
+    background: transparent;
+    border: none;
+    text-align: left;
+}
+
+.picker-item:hover {
+    background: var(--surface-2);
+}
+
+/* Kerek ikon a név előtt (később ide jöhet a pictureUrl képe) */
+.picker-item__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--surface-2);
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.picker-item__name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.picker-item__add {
+    color: var(--accent);
+}

@@ -1,7 +1,148 @@
+/* ==========================================================
+   Közös alapok: színek, betűk, ikonok, képernyő-váz
+   A színeket változókban tároljuk, így egy helyen átírhatók.
+   ========================================================== */
+
 :root {
-	color: #222;
+	--bg: #0e0e10;            /* oldal háttere */
+	--surface: #1a1a1d;       /* kártyák */
+	--surface-2: #26262b;     /* kártyán belüli mezők, másodlagos gombok */
+	--surface-3: #323238;     /* hover */
+	--border: #2c2c31;
+	--text: #f4f4f5;
+	--text-muted: #9b9ba3;
+	--accent: #3a8dff;        /* Hevy-kék */
+	--accent-hover: #2b7af0;
+	--accent-soft: rgba(58, 141, 255, 0.14);
+	--success: #22c55e;
+	--success-soft: rgba(34, 197, 94, 0.14);
+	--danger: #ef4444;
+	--danger-hover: #dc2626;
+
+	--radius: 14px;
+	--radius-sm: 10px;
+
+	color-scheme: dark;
+	font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	color: var(--text);
+	background: var(--bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
 body {
 	margin: 0;
+	background: var(--bg);
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+/* ---------- Ikonok (Material Symbols) ----------
+   Használat: <span className="icon">add</span>  → a szóból ikon lesz */
+.icon {
+	font-family: "Material Symbols Rounded";
+	font-weight: normal;
+	font-style: normal;
+	font-size: 22px;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	white-space: nowrap;
+	direction: ltr;
+	display: inline-block;
+	flex-shrink: 0;
+	user-select: none;
+	-webkit-font-feature-settings: "liga";
+	font-feature-settings: "liga";
+	font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+/* ---------- Képernyő-váz ---------- */
+.screen {
+	max-width: 560px;
+	min-height: 100vh;
+	margin: 0 auto;
+	padding: 0 16px 112px; /* alul hely a lebegő edzés-panelnek */
+}
+
+/* Fejléc: vissza gomb + cím + (opcionális) jobb oldali gomb */
+.screen-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	min-height: 60px;
+	margin: 0 -16px 8px;
+	padding: 8px 16px;
+	background: rgba(14, 14, 16, 0.9);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--border);
+}
+
+.screen-header__title {
+	flex: 1;
+	font-size: 18px;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Kis szürke szekciócím, pl. „Korábbi edzések” */
+.section-title {
+	margin: 24px 0 10px;
+	color: var(--text-muted);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Üres állapot: nagy ikon + szöveg középen */
+.empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+
+	padding: 40px 16px;
+	color: var(--text-muted);
+	text-align: center;
+	border: 2px dashed var(--border);
+	border-radius: var(--radius);
+}
+
+.empty-state .icon {
+	font-size: 44px;
+	color: var(--surface-3);
 }

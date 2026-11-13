@@ -1,0 +1,51 @@
+/* „Befejezés” gomb a fejléc jobb oldalán: kék, kicsi (mint a Hevy „Finish”) */
+.workout-screen__finish {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.workout-screen__finish:hover {
+    background: var(--accent-hover);
+}
+
+/* Időtartam sáv a fejléc alatt */
+.workout-screen__stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 14px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.workout-screen__stats-label {
+    flex: 1;
+}
+
+/* A Timer által kiírt idő */
+.workout-screen__stats > span:last-child {
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A gyakorlat-kártyák egymás alatt */
+.workout-screen__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.workout-screen__add {
+    margin-top: 16px;
+}

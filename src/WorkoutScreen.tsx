@@ -5,6 +5,7 @@ import type { Exercise, WorkoutExercise, WorkoutSet } from "./models";
 import { ExercisePicker } from "./ExercisePicker";
 import { Timer } from "./Timer";
 import { ConfirmDialog } from "./ConfirmDialog";
+import "./WorkoutScreen.css";
 
 export function WorkoutScreen({
   onClick,
@@ -68,13 +69,25 @@ export function WorkoutScreen({
   }
 
   return !isOpen ? (
-    <div>
-      <MenuButton name="Vissza" onClick={onClick}></MenuButton>
-      <h2>Feladatok:</h2>
+    <div className="screen workout-screen">
+      <header className="screen-header">
+        <MenuButton variant="back" icon="arrow_back" name="Vissza" onClick={onClick}></MenuButton>
+        <h1 className="screen-header__title">Edzés</h1>
+        <button className="workout-screen__finish" onClick={() => setIsDialogOpen(true)}>Befejezés</button>
+      </header>
+      <div className="workout-screen__stats">
+        <span className="icon" aria-hidden="true">timer</span>
+        <span className="workout-screen__stats-label">Időtartam</span>
+        <Timer startTime={startTime}></Timer>
+      </div>
+      <h2 className="section-title">Feladatok</h2>
       {exerciseList.length === 0 ? (
-        <p>Még nincs feladat kiválasztva.</p>
+        <div className="empty-state">
+          <span className="icon" aria-hidden="true">fitness_center</span>
+          <p>Még nincs feladat kiválasztva.</p>
+        </div>
       ) : (
-        <ul>
+        <ul className="workout-screen__list">
           {exerciseList.map((exercise) => (
             <ExerciseCard
               key={exercise.id}
@@ -86,12 +99,14 @@ export function WorkoutScreen({
           ))}
         </ul>
       )}
-      <MenuButton
-        name="Új feladat"
-        onClick={() => setIsOpen(true)}
-      ></MenuButton>
-      <Timer startTime={startTime}></Timer>
-      <button onClick={() => setIsDialogOpen(true)}>Edzés befejezése</button>
+      <div className="workout-screen__add">
+        <MenuButton
+          icon="add"
+          variant="primary"
+          name="Új feladat"
+          onClick={() => setIsOpen(true)}
+        ></MenuButton>
+      </div>
       {isDialogOpen && <ConfirmDialog text="Biztosan befejezed az edzést?" onConfirm={() => {setIsDialogOpen(false);onFinishWorkout()}} onCancel={() => setIsDialogOpen(false)}></ConfirmDialog>}
     </div>
   ) : (

@@ -1,0 +1,185 @@
+/* ---------- Gyakorlat-kártya ---------- */
+.exercise-card {
+    padding: 14px;
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.exercise-card__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* Kerek ikon a gyakorlat neve előtt (később ide jöhet a kép) */
+.exercise-card__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--surface-2);
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+/* A gyakorlat neve kékkel, mint a Hevyben */
+.exercise-card__title {
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* „Sorozat hozzáadása” gomb a kártya alján */
+.exercise-card__add-set {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--surface-2);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.exercise-card__add-set .icon {
+    font-size: 20px;
+}
+
+.exercise-card__add-set:hover {
+    background: var(--surface-3);
+}
+
+/* ---------- Sorozat-táblázat ----------
+   A fejléc-sor és minden sorozat-sor ugyanazt az 5 oszlopos rácsot
+   használja, így az oszlopok pontosan egymás alá kerülnek. */
+.set-grid {
+    display: grid;
+    grid-template-columns: 52px 1fr 1fr 40px 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+}
+
+/* Fejléc-sor: kicsi, szürke, nagybetűs */
+.set-grid--head {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.set-grid--head .icon {
+    font-size: 18px;
+    justify-self: center;
+}
+
+/* A sorozat-sorok listája: kis rés a sorok között */
+.exercise-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Egy sorozat sora */
+.set-row {
+    border-radius: var(--radius-sm);
+    transition: background 0.15s;
+}
+
+/* Kipipált sorozat: halványzöld háttér */
+.set-row--done {
+    background: var(--success-soft);
+}
+
+.set-row__index {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Súly / ismétlés mező */
+.set-row__input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 4px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    -moz-appearance: textfield; /* Firefox: ne legyenek nyilak */
+}
+
+.set-row__input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Chrome / Safari: ne legyenek fel-le nyilak a szám mezőben */
+.set-row__input::-webkit-outer-spin-button,
+.set-row__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.set-row--done .set-row__input {
+    background: transparent;
+}
+
+/* Pipa gomb: alapból szürke négyzet, kész állapotban zöld */
+.set-row__check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 32px;
+    justify-self: center;
+    padding: 0;
+    background: var(--surface-2);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.set-row__check .icon {
+    font-size: 20px;
+}
+
+.set-row--done .set-row__check {
+    background: var(--success);
+    color: #ffffff;
+}
+
+/* Törlés gomb: halvány kuka, hoverre piros */
+.set-row__delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.set-row__delete .icon {
+    font-size: 20px;
+}
+
+.set-row__delete:hover {
+    background: rgba(239, 68, 68, 0.14);
+    color: var(--danger);
+}

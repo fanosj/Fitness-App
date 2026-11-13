@@ -2,6 +2,7 @@ import { format, getPointsForExercise } from "./helperFunctions";
 import { MenuButton } from "./MenuButton";
 import { Workout } from "./models";
 import { ProgressChart } from "./ProgressChart";
+import "./StatsScreen.css";
 
 export function StatsScreen({
   onClick,
@@ -11,21 +12,38 @@ export function StatsScreen({
   workoutList: Workout[];
 }) {
   return (
-    <div>
-      <MenuButton name="Vissza" onClick={onClick}></MenuButton>
+    <div className="screen">
+      <header className="screen-header">
+        <MenuButton variant="back" icon="arrow_back" name="Vissza" onClick={onClick}></MenuButton>
+        <h1 className="screen-header__title">Statisztika</h1>
+      </header>
+      <h2 className="section-title">Fejlődés</h2>
+      <ProgressChart points={getPointsForExercise(1, workoutList)}></ProgressChart>
+      <h2 className="section-title">Korábbi edzések</h2>
       {workoutList.length === 0 ? (
-        <p>Még nincs befejezett edzésed</p>
+        <div className="empty-state">
+          <span className="icon" aria-hidden="true">history</span>
+          <p>Még nincs befejezett edzésed</p>
+        </div>
       ) : (
-        <ul>
+        <ul className="history-list">
           {workoutList.map((workout, index) => (
-            <li key={workout.id}>
-              {index + 1}. {new Date(workout.start).toLocaleString("hu-HU")}{" "}
-              edzés eddig tartott :{format(workout.duration)}
+            <li className="history-item" key={workout.id}>
+              <span className="icon history-item__icon" aria-hidden="true">event</span>
+              <div className="history-item__body">
+                <span className="history-item__title">{index + 1}. edzés</span>
+                <span className="history-item__meta">
+                  {new Date(workout.start).toLocaleString("hu-HU")}
+                </span>
+              </div>
+              <span className="history-item__duration">
+                <span className="icon" aria-hidden="true">timer</span>
+                {format(workout.duration)}
+              </span>
             </li>
           ))}
         </ul>
       )}
-      <ProgressChart points={getPointsForExercise(1, workoutList)}></ProgressChart>
     </div>
   );
 }

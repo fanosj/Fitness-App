@@ -1,5 +1,56 @@
+/* Alap gomb: teljes szélességű, ikon + szöveg egy sorban */
 .menu-button {
-    color: black;
-    background: white;
-    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+/* Fő gomb: kék (pl. Edzés indítása, Új feladat) */
+.menu-button--primary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.menu-button--primary:hover {
+    background: var(--accent-hover);
+}
+
+/* Másodlagos gomb: szürke */
+.menu-button--secondary {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.menu-button--secondary:hover {
+    background: var(--surface-3);
+}
+
+/* Vissza gomb a fejlécben: csak a nyíl látszik, kerek */
+.menu-button--back {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--text);
+    border-radius: 50%;
+}
+
+.menu-button--back:hover {
+    background: var(--surface-2);
+}
+
+/* A felirat a vissza gombnál el van rejtve (de az aria-label miatt
+   a képernyőolvasó így is felolvassa) */
+.menu-button--back .menu-button__label {
+    display: none;
 }

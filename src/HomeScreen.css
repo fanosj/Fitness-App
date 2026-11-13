@@ -1,8 +1,20 @@
-.home-screen{
+/* App neve a fejlécben, kék ikonnal */
+.home-screen__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.home-screen__logo .icon {
+    color: var(--accent);
+    font-size: 26px;
+}
+
+/* A két nagy gomb egymás alatt */
+.home-screen__actions {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    gap : 10px;
+    gap: 10px;
 }

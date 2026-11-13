@@ -1,8 +1,20 @@
-.profile-button{
-    width: 50px;
-    height: 50px;
+/* Kerek profil gomb a kezdőképernyő fejlécében */
+.profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: var(--surface-2);
+    border: none;
     border-radius: 50%;
-    position:fixed;
-    top : 10px;
-    right : 10px;
+    color: var(--text-muted);
+}
+
+.profile-button:hover {
+    background: var(--surface-3);
+    color: var(--text);
 }

@@ -9,7 +9,8 @@
     justify-content: center;
 
     padding: 16px;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
 }
 
 /* A középen lévő doboz */
@@ -17,16 +18,17 @@
     width: 100%;
     max-width: 360px;
 
-    padding: 20px;
-    background: #1f2937;
-    border-radius: 14px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    color: #ffffff;
+    padding: 24px 20px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .confirm-dialog__text {
     margin: 0 0 20px;
     font-size: 17px;
+    font-weight: 600;
     text-align: center;
 }
 
@@ -40,29 +42,28 @@
 .confirm-dialog__confirm {
     flex: 1;
 
-    padding: 10px 14px;
+    padding: 12px 14px;
     border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
 }
 
 /* Mégse: semleges, szürke */
 .confirm-dialog__cancel {
-    background: #374151;
-    color: #e5e7eb;
+    background: var(--surface-2);
+    color: var(--text);
 }
 
 .confirm-dialog__cancel:hover {
-    background: #4b5563;
+    background: var(--surface-3);
 }
 
-/* Igen: piros, mint az elvetés gomb, mert visszafordíthatatlan művelet */
+/* Igen: piros, mert visszafordíthatatlan művelet */
 .confirm-dialog__confirm {
-    background: #dc2626;
+    background: var(--danger);
     color: #ffffff;
 }
 
 .confirm-dialog__confirm:hover {
-    background: #b91c1c;
+    background: var(--danger-hover);
 }

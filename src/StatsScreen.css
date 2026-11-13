@@ -1,0 +1,60 @@
+/* Korábbi edzések: kártyák egymás alatt */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 14px;
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+/* Kék, kerek naptár ikon */
+.history-item__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--accent-soft);
+    border-radius: 50%;
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.history-item__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.history-item__title {
+    font-weight: 600;
+}
+
+.history-item__meta {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Időtartam a jobb oldalon, kis óra ikonnal */
+.history-item__duration {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.history-item__duration .icon {
+    font-size: 18px;
+}
