@@ -1,15 +1,26 @@
-# `create-preact`
+# Fitness App
 
-<h2 align="center">
-  <img height="256" width="256" src="./src/assets/preact.svg">
-</h2>
+Here is my workout app, inspired by [Hevy](https://www.hevyapp.com/).
 
-<h3 align="center">Get started using Preact and Vite!</h3>
+A lightweight, mobile-first workout tracker that helps you log your training, rest at the right pace and see your progress over time. No sign-up and no backend: everything stays on your device.
 
-## Getting Started
+## Features
 
--   `npm run dev` - Starts a dev server at http://localhost:5173/
+- **Live workouts:** start a session, add exercises and log sets with weight, reps and completion.
+- **Exercise library:** search hundreds of exercises from the [wger](https://wger.de/) API, filtered by name or muscle group.
+- **Rest timer:** set a rest time per exercise; it starts automatically when you finish a set and plays a sound when it is time to get back to work.
+- **Never lose a session:** your workout in progress is saved locally, so it survives navigation and page reloads.
+- **History and progress:** review past workouts and their durations, and follow your strength gains per exercise on a progress chart.
 
--   `npm run build` - Builds for production, emitting to `dist/`
+## Tech stack
 
--   `npm run preview` - Starts a server at http://localhost:4173/ to test production build locally
+Preact · TypeScript · Vite · wger REST API · localStorage · HTML5 Audio
+
+## Getting started
+
+```bash
+npm install
+npm start          # dev server at http://localhost:5173/
+npm run build      # production build into dist/
+npm run preview    # serve the production build at http://localhost:4173/
+```
