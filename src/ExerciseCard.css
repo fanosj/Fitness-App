@@ -205,3 +205,47 @@
     background: rgba(239, 68, 68, 0.14);
     color: var(--danger);
 }
+
+/* ---------- Pihenőidő-választó a fejléc alatt ----------
+   Kék, kicsi sor (mint a Hevy „Rest Timer: 1:30”-ja).
+   A <label> miatt a szövegre kattintva is a select kap fókuszt. */
+.exercise-card__rest {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -4px 0 10px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.exercise-card__rest .icon {
+    font-size: 18px;
+}
+
+/* A natív nyilat eltüntetjük, helyette egy saját kis kék nyíl kerül a jobb szélre */
+.exercise-card__rest-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 4px 26px 4px 10px;
+    background: var(--accent-soft)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233a8dff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        no-repeat right 9px center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--accent);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.exercise-card__rest-select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* A lenyíló lista elemei sötét háttéren */
+.exercise-card__rest-select option {
+    background: var(--surface-2);
+    color: var(--text);
+}

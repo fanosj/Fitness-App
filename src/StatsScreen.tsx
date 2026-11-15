@@ -54,7 +54,7 @@ export function StatsScreen({
               </div>
               <span className="history-item__duration">
                 <span className="icon" aria-hidden="true">timer</span>
-                {format(workout.duration)}
+                {format(workout.duration, true)}
               </span>
             </li>
           ))}

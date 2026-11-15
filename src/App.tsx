@@ -7,6 +7,7 @@ import { Workout, WorkoutExercise, Exercise } from "./models";
 import { duration } from "./helperFunctions";
 import { useLocalStorage } from "./useLocalStorage";
 import { useExercises } from "./useExercise";
+import { useRestTimer } from "./useRestTimer";
 
 type Screen = "home" | "workout" | "stats" | "profile";
 
@@ -15,10 +16,12 @@ export function App() {
   const [startTime, setStartTime] = useLocalStorage<number | null>("startTime", null)
   const [exerciseList, setExerciseList] = useLocalStorage<WorkoutExercise[]>("exerciseList", [])
   const [workoutList, setWorkoutList] = useLocalStorage<Workout[]>("workoutList", [])
+  const [restTimer, setRestTimer] = useState<number >(0)
   const data = useExercises()
   const exerciseLibrary : Exercise[] = data.exerciseLibrary 
   const error : boolean = data.error
   const isLoading : boolean= data.isLoading
+  useRestTimer(restTimer)
 
   function discardWorkout(){
     setStartTime(null);
@@ -52,6 +55,8 @@ export function App() {
         startTime={startTime}
         onFinishWorkout={finishWorkout}
         exerciseLibrary={exerciseLibrary}
+        setRestTime={setRestTimer}
+        restTime={restTimer}
       ></WorkoutScreen>
     ),
     stats: <StatsScreen workoutList = {workoutList} onClick={() => setScreen("home")} exercises={exerciseLibrary}></StatsScreen>,

@@ -8,16 +8,17 @@ export function duration(startTime: number, endTime: number) {
   return endTime - startTime;
 }
 
-export function format(duration: number) {
+export function format(duration: number, showHour : boolean) {
   const time = duration / 1000;
   const hour = Math.floor(time / 3600);
   const minute = Math.floor((time / 60) % 60);
   const second = Math.floor(time % 60);
-  return `${hour}:${numberPad(minute)}:${numberPad(second)}`;
+  if(showHour)return `${hour}:${numberPad(minute)}:${numberPad(second)}`;
+  return `${numberPad(minute)}:${numberPad(second)}`
 }
-export function formatDuration(startTime: number, endTime: number) {
+export function formatDuration(startTime: number, endTime: number, showHour : boolean) {
   const time = duration(startTime, endTime)
-  return format(time)
+  return format(time, showHour)
 }
 export function getPointsForExercise(id: number, workoutList: Workout[]) :Point[] {
   return workoutList

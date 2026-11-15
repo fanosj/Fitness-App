@@ -15,7 +15,7 @@ export function WorkoutDataPanel({
   return (
     <div className={"workout-panel"}>
       <button className={"workout-panel__resume"} onClick={onBackToWorkout}>
-        Folyamatban lévő edzés <Timer startTime={startTime}></Timer>
+        Folyamatban lévő edzés <Timer showHour = {true} startTime={startTime}></Timer>
       </button>
       <button className={"workout-panel__discard"} onClick={() => setIsDialogOpen(true)}>
         Edzés elvetése

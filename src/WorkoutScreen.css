@@ -49,3 +49,67 @@
 .workout-screen__add {
     margin-top: 16px;
 }
+
+/* ---------- Pihenő visszaszámláló ----------
+   Lebegő kék kapszula a képernyő alján, középen.
+   Ha a Timer nem jelenít meg semmit (nincs pihenő), nincs közvetlen
+   <span> gyerek a dobozban (a törlés gomb ikonja a gombon BELÜL van,
+   az nem közvetlen gyerek) → a :has() szabály elrejti a dobozt. */
+.rest-timer {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 20;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 20px;
+    background: var(--accent);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums; /* ne ugráljon a szélesség, ahogy változnak a számjegyek */
+}
+
+.rest-timer:not(:has(> span)) {
+    display: none;
+}
+
+/* Kis kör alakú „mégse” gomb a kapszula jobb szélén */
+.rest-timer button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-right: -10px; /* a kapszula jobb paddingjébe lóg, így szimmetrikusabb */
+    padding: 0;
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    border-radius: 50%;
+    color: #ffffff;
+    transition: background 0.15s;
+}
+
+.rest-timer button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.rest-timer button .icon {
+    font-size: 18px;
+}
+
+/* Óra ikon a szám előtt: CSS-ből jön, hogy a doboz tényleg üres lehessen, ha nincs Timer */
+.rest-timer::before {
+    content: "timer";
+    font-family: "Material Symbols Rounded";
+    font-size: 22px;
+    font-weight: normal;
+    line-height: 1;
+    font-feature-settings: "liga";
+}

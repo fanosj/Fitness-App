@@ -18,6 +18,7 @@ export interface WorkoutExercise {
     //todo: store excercise id instead of the whole object
     exercise : Exercise;
     sets : WorkoutSet[];
+    restTime : number;
 } 
 export interface Workout {
     id : number;
