@@ -19,53 +19,64 @@ export function WorkoutScreen({
   onFinishWorkout,
   exerciseLibrary,
   restEndTime,
-  onRestEndTimeChange
+  onRestEndTimeChange,
 }: {
   onBack: () => void;
   exerciseList: WorkoutExercise[];
   onExerciseListChange: (workoutExercises: WorkoutExercise[]) => void;
   startTime: number | null;
   onFinishWorkout: () => void;
-  exerciseLibrary : Exercise[];
-  restEndTime : number
-  onRestEndTimeChange : (time : number) => void
+  exerciseLibrary: Exercise[];
+  restEndTime: number;
+  onRestEndTimeChange: (time: number) => void;
 }) {
-  const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false)
-  const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
+  const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
+  const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
+  const texts = {
+  valid: "Are you sure you want to finish this workout?",
+  empty: "You cannot finish a workout without exercises",
+  unfinished: "You have unfinished sets, finish or delete them",
+  };
+  const currentText = 
+    exerciseList.some((exercise) => exercise.sets.some((set) => !set.done)) ? "unfinished"
+    : exerciseList.length === 0 ? "empty"
+    : "valid";
 
   function addExercise(exercise: Exercise) {
     const newWorkoutExercise: WorkoutExercise = {
       id: Date.now(),
       exercise: exercise,
       sets: [createEmptySet()],
-      restTime : 0
+      restTime: 0,
     };
     const newExerciseList = [...exerciseList, newWorkoutExercise];
     onExerciseListChange(newExerciseList);
     setIsPickerOpen(false);
   }
 
-  function deleteExercise(workoutExercise : WorkoutExercise) {
-    onExerciseListChange( exerciseList.filter(item => item.id !== workoutExercise.id))
+  function deleteExercise(workoutExercise: WorkoutExercise) {
+    onExerciseListChange(
+      exerciseList.filter((item) => item.id !== workoutExercise.id),
+    );
   }
 
   function updateSet(workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) {
-    const oldDone = workoutExercise.sets.find( set => set.id === workoutSet.id)?.done
-    if(!oldDone && workoutSet.done && workoutExercise.restTime !== 0) onRestEndTimeChange(Date.now()+workoutExercise.restTime)
+    const oldDone = workoutExercise.sets.find(
+      (set) => set.id === workoutSet.id,
+    )?.done;
+    if (!oldDone && workoutSet.done && workoutExercise.restTime !== 0)
+      onRestEndTimeChange(Date.now() + workoutExercise.restTime);
     updateExercise(workoutExercise.id, (exerciseToChange) => ({
       ...exerciseToChange,
       sets: exerciseToChange.sets.map((set) =>
-          set.id === workoutSet.id ? workoutSet : set
+        set.id === workoutSet.id ? workoutSet : set,
       ),
     }));
   }
   function addSet(workoutExercise: WorkoutExercise) {
     updateExercise(workoutExercise.id, (exerciseToChange) => ({
       ...exerciseToChange,
-      sets: [
-        ...exerciseToChange.sets,
-        createEmptySet(),
-      ],
+      sets: [...exerciseToChange.sets, createEmptySet()],
     }));
   }
   function deleteSet(workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) {
@@ -83,29 +94,45 @@ export function WorkoutScreen({
     );
     onExerciseListChange(newExerciseList);
   }
-  function updateRestTime(workoutExercise : WorkoutExercise, restTime : number) {
+  function updateRestTime(workoutExercise: WorkoutExercise, restTime: number) {
     updateExercise(workoutExercise.id, (exerciseToChange) => ({
       ...exerciseToChange,
-      restTime : restTime
-    }))
+      restTime: restTime,
+    }));
   }
 
   return !isPickerOpen ? (
     <div className="screen workout-screen">
       <header className="screen-header">
-        <MenuButton variant="back" icon="arrow_back" name="Back" onClick={onBack}></MenuButton>
+        <MenuButton
+          variant="back"
+          icon="arrow_back"
+          name="Back"
+          onClick={onBack}
+        ></MenuButton>
         <h1 className="screen-header__title">Workout</h1>
-        <button className="workout-screen__finish" onClick={() => setIsDialogOpen(true)}>Finish</button>
+        <button
+          className="workout-screen__finish"
+          onClick={() => {
+            setIsDialogOpen(true);
+          }}
+        >
+          Finish
+        </button>
       </header>
       <div className="workout-screen__stats">
-        <span className="icon" aria-hidden="true">timer</span>
+        <span className="icon" aria-hidden="true">
+          timer
+        </span>
         <span className="workout-screen__stats-label">Duration</span>
-        <Timer showHour = {true} startTime={startTime}></Timer>
+        <Timer showHour={true} startTime={startTime}></Timer>
       </div>
-      <h2 className="section-title">Feladatok</h2>
+      <h2 className="section-title">Exercises</h2>
       {exerciseList.length === 0 ? (
         <div className="empty-state">
-          <span className="icon" aria-hidden="true">fitness_center</span>
+          <span className="icon" aria-hidden="true">
+            fitness_center
+          </span>
           <p>No exercises added yet.</p>
         </div>
       ) : (
@@ -118,7 +145,7 @@ export function WorkoutScreen({
               workoutExercise={exercise}
               onSetChange={updateSet}
               onRemoveExercise={deleteExercise}
-              onSetRestTime = {updateRestTime}
+              onSetRestTime={updateRestTime}
             ></ExerciseCard>
           ))}
         </ul>
@@ -132,10 +159,24 @@ export function WorkoutScreen({
         ></MenuButton>
       </div>
       <div className="rest-timer">
-        <Timer showHour = {false} startTime={restEndTime}></Timer>
-        <button aria-label="Skip rest" onClick = {() => onRestEndTimeChange(0)}><span className = "icon" aria-hidden = "true">close</span></button>
+        <Timer showHour={false} startTime={restEndTime}></Timer>
+        <button aria-label="Skip rest" onClick={() => onRestEndTimeChange(0)}>
+          <span className="icon" aria-hidden="true">
+            close
+          </span>
+        </button>
       </div>
-      {isDialogOpen && <ConfirmDialog text="Are you sure you want to finish this workout?" onConfirm={() => {setIsDialogOpen(false);onFinishWorkout()}} onCancel={() => setIsDialogOpen(false)}></ConfirmDialog>}
+      {isDialogOpen && (
+        <ConfirmDialog
+          text={texts[currentText]}
+          onConfirm={() => {
+            setIsDialogOpen(false);
+            onFinishWorkout();
+          }}
+          onCancel={() =>setIsDialogOpen(false)}
+          isAlert = {currentText !== "valid"}
+        ></ConfirmDialog>
+      )}
     </div>
   ) : (
     <div>

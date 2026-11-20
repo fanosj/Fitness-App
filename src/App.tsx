@@ -23,6 +23,7 @@ export function App() {
   function discardWorkout(){
     setStartTime(null);
     setExerciseList([]);
+    setRestEndTime(0)
   }
   function finishWorkout() {
     if(startTime === null) return
@@ -30,6 +31,7 @@ export function App() {
     setExerciseList([]);
     setStartTime(null);
     setScreen("home");
+    setRestEndTime(0)
   }
   const screens = {
     home: (

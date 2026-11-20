@@ -58,6 +58,16 @@
     background: var(--surface-3);
 }
 
+/* Egygombos (csak tájékoztató) dialógus: a gomb itt nyugtázás, nem „Mégse” → kék */
+.confirm-dialog__cancel:only-child {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.confirm-dialog__cancel:only-child:hover {
+    background: var(--accent-hover);
+}
+
 /* Igen: piros, mert visszafordíthatatlan művelet */
 .confirm-dialog__confirm {
     background: var(--danger);
