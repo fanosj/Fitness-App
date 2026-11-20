@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { ExerciseCard } from "./ExerciseCard";
 import { MenuButton } from "./MenuButton";
-import type { Exercise, WorkoutExercise, WorkoutSet } from "./models";
+import type { Exercise, LibraryStatus, WorkoutExercise, WorkoutSet } from "./models";
 import { ExercisePicker } from "./ExercisePicker";
 import { Timer } from "./Timer";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -20,6 +20,7 @@ export function WorkoutScreen({
   exerciseLibrary,
   restEndTime,
   onRestEndTimeChange,
+  status
 }: {
   onBack: () => void;
   exerciseList: WorkoutExercise[];
@@ -29,6 +30,7 @@ export function WorkoutScreen({
   exerciseLibrary: Exercise[];
   restEndTime: number;
   onRestEndTimeChange: (time: number) => void;
+  status : LibraryStatus
 }) {
   const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
   const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
@@ -184,6 +186,8 @@ export function WorkoutScreen({
         exercises={exerciseLibrary}
         onClose={() => setIsPickerOpen(false)}
         onSelect={addExercise}
+        title="Add exercise"
+        status={status}
       ></ExercisePicker>
     </div>
   );

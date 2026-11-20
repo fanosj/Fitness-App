@@ -13,7 +13,7 @@ export function ConfirmDialog({
 }) {
     const decisionText = isAlert ? "OK" : "No"
     return (
-        <div className="confirm-dialog">
+        <div className="confirm-dialog" onClick={(e) => {if(e.currentTarget === e.target)onCancel()}}>
             <div className="confirm-dialog__box">
                 <p className="confirm-dialog__text">{text}</p>
                 <div className="confirm-dialog__actions">

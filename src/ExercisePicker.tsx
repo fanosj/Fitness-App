@@ -1,5 +1,5 @@
 import { MenuButton } from "./MenuButton";
-import { Exercise } from "./models";
+import { Exercise, LibraryStatus } from "./models";
 import "./ExercisePicker.css";
 import { useState } from "preact/hooks";
 import { MusclePicker } from "./MusclePicker";
@@ -9,10 +9,14 @@ export function ExercisePicker({
   exercises,
   onClose,
   onSelect,
+  title = "",
+  status
 }: {
   exercises: Exercise[];
   onClose: () => void;
   onSelect: (exercise: Exercise) => void;
+  title?: string
+  status : LibraryStatus
 }) {
   const [search,setSearch] = useState<string>("")
   const [isMusclePickerOpen,setIsMusclePickerOpen] = useState<boolean>(false)
@@ -38,7 +42,7 @@ export function ExercisePicker({
     <div className="screen">
       <header className="screen-header">
         <MenuButton variant="back" icon="arrow_back" name="Back" onClick={onClose}></MenuButton>
-        <h1 className="screen-header__title">Add exercise</h1>
+        <h1 className="screen-header__title">{title}</h1>
       </header>
       <div className="picker-toolbar">
         <label className="picker-search">
@@ -50,6 +54,18 @@ export function ExercisePicker({
           Muscle group
         </button>
       </div>
+      {status === "error" && (
+        <p className="picker-notice picker-notice--error" role="alert">
+          <span className="icon" aria-hidden="true">warning</span>
+          Couldn't load the exercise list, showing the default exercises
+        </p>
+      )}
+      {status === "loading" && (
+        <p className="picker-notice" role="status">
+          <span className="icon picker-notice__spinner" aria-hidden="true">progress_activity</span>
+          Loading exercises...
+        </p>
+      )}
       <ul className="picker-list">
         {viableExercises.map((exercise) => (
           <li key={exercise.id}>

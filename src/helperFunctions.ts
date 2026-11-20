@@ -24,8 +24,9 @@ export function getPointsForExercise(id: number, workoutList: Workout[]) :Point[
   return workoutList
     .map((workout) => {
       const found = workout.workoutExercises
-        .find((workoutExercise) => workoutExercise.exercise.id === id)
-        ?.sets.map((set) => set.weight);
+      .find((workoutExercise) => workoutExercise.exercise.id === id)
+      ?.sets.filter(set => set.done)
+      .map(set => set.weight)
       if (found !== undefined && found.length > 0) {
         return {
           date: workout.start,

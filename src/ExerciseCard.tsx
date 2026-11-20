@@ -48,7 +48,7 @@ export function ExerciseCard({
         Rest
         <select className="exercise-card__rest-select" value={workoutExercise.restTime} onChange ={(e) => onSetRestTime(workoutExercise,Number(e.currentTarget.value))} >
             {REST_OPTIONS.map(option => (
-                <option key = {option} value = {option}>{format(option, false)}</option>
+                <option key = {option} value = {option}>{option === 0 ? "Off" : format(option, false)}</option>
             ))}
         </select>
       </label>

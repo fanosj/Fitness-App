@@ -13,32 +13,49 @@ type Screen = "home" | "workout" | "stats" | "profile";
 
 export function App() {
   const [screen, setScreen] = useState<Screen>("home");
-  const [startTime, setStartTime] = useLocalStorage<number | null>("startTime", null)
-  const [exerciseList, setExerciseList] = useLocalStorage<WorkoutExercise[]>("exerciseList", [])
-  const [workoutList, setWorkoutList] = useLocalStorage<Workout[]>("workoutList", [])
-  const [restEndTime, setRestEndTime] = useState<number>(0)
-  const { exerciseLibrary, isLoading, error } = useExercises()
-  useRestAlarm(restEndTime)
+  const [startTime, setStartTime] = useLocalStorage<number | null>(
+    "startTime",
+    null,
+  );
+  const [exerciseList, setExerciseList] = useLocalStorage<WorkoutExercise[]>(
+    "exerciseList",
+    [],
+  );
+  const [workoutList, setWorkoutList] = useLocalStorage<Workout[]>(
+    "workoutList",
+    [],
+  );
+  const [restEndTime, setRestEndTime] = useState<number>(0);
+  const { exerciseLibrary, status } = useExercises();
+  useRestAlarm(restEndTime);
 
-  function discardWorkout(){
+  function discardWorkout() {
     setStartTime(null);
     setExerciseList([]);
-    setRestEndTime(0)
+    setRestEndTime(0);
   }
   function finishWorkout() {
-    if(startTime === null) return
-    setWorkoutList([...workoutList, {id : Date.now(), workoutExercises : exerciseList, duration : duration(startTime, Date.now()), start : startTime}])
+    if (startTime === null) return;
+    setWorkoutList([
+      ...workoutList,
+      {
+        id: Date.now(),
+        workoutExercises: exerciseList,
+        duration: duration(startTime, Date.now()),
+        start: startTime,
+      },
+    ]);
     setExerciseList([]);
     setStartTime(null);
     setScreen("home");
-    setRestEndTime(0)
+    setRestEndTime(0);
   }
   const screens = {
     home: (
       <HomeScreen
         onWorkout={() => {
           setScreen("workout");
-          if(startTime === null) setStartTime(Date.now());
+          if (startTime === null) setStartTime(Date.now());
         }}
         onStats={() => setScreen("stats")}
         onProfile={() => setScreen("profile")}
@@ -56,9 +73,17 @@ export function App() {
         exerciseLibrary={exerciseLibrary}
         restEndTime={restEndTime}
         onRestEndTimeChange={setRestEndTime}
+        status={status}
       ></WorkoutScreen>
     ),
-    stats: <StatsScreen workoutList = {workoutList} onBack={() => setScreen("home")} exercises={exerciseLibrary}></StatsScreen>,
+    stats: (
+      <StatsScreen
+        workoutList={workoutList}
+        onBack={() => setScreen("home")}
+        exercises={exerciseLibrary}
+        status = {status}
+      ></StatsScreen>
+    ),
     profile: <ProfileScreen onBack={() => setScreen("home")}></ProfileScreen>,
   };
 

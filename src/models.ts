@@ -29,3 +29,4 @@ export interface Point {
     date : number;
     weight : number;
 }
+export type LibraryStatus = "loading" | "ready" | "error"

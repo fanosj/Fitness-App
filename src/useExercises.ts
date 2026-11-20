@@ -1,13 +1,12 @@
 import { useEffect, useState } from "preact/hooks";
 import { loadExercises, toExercise } from "./exerciseAPI";
 import { useLocalStorage } from "./useLocalStorage";
-import { Exercise } from "./models";
+import { Exercise, LibraryStatus } from "./models";
 import { defaultExerciseLibrary} from "./exercises"
 
 export function useExercises() {
     const [exerciseLibrary, setExerciseLibrary] = useLocalStorage<Exercise[]>("library",[])
-    const [error, setError] = useState<boolean>(false)
-    const [isLoading, setIsLoading] = useState<boolean>(exerciseLibrary.length === 0)
+    const [status, setStatus] = useState<LibraryStatus>(exerciseLibrary.length === 0 ? "loading" : "ready")
     useEffect(() => {
         if(exerciseLibrary.length > 0) {
             return;
@@ -17,16 +16,14 @@ export function useExercises() {
                 const data = await loadExercises()
                 const library = data.results.map(toExercise)
                 setExerciseLibrary(library)
+                setStatus("ready")
             }
             catch (e) {
                 console.error(e)
-                setError(true)
-            }
-            finally {
-               setIsLoading(false) 
+                setStatus("error")
             }
         }
         load()
     }, [])
-    return {exerciseLibrary : error ? defaultExerciseLibrary : exerciseLibrary, error, isLoading }
+    return {exerciseLibrary : status === "error" ? defaultExerciseLibrary : exerciseLibrary, status }
 }
