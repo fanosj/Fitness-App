@@ -41,3 +41,10 @@ export function includesOne(list1 : string[], list2 : string[]) : boolean {
   const states : boolean[] =list1.map(item => list2.includes(item))
   return states.includes(true)
 }
+export function bmiType( bmi : number) : string {
+  if(bmi === 0) return ""
+  if(bmi < 18.5) return "sovány"
+  if(bmi < 25.0) return "normál"
+  if(bmi < 30.0) return "túlsúlyos"
+  else return "elhízott"
+ }

@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "preact/hooks";
+import audio from "./assets/mixkit-repeating-arcade-beep-1084.wav"
 
 export function useRestTimer(time : number) {
     const audioRef = useRef<HTMLAudioElement | null>(null);
     if (!audioRef.current && typeof Audio !== "undefined") {
-    audioRef.current = new Audio("src/assets/mixkit-repeating-arcade-beep-1084.wav");
+        audioRef.current = new Audio(audio);
     }
     useEffect(() => {
         const timeLeft = time - Date.now()
