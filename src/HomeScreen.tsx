@@ -19,10 +19,10 @@ export function HomeScreen({onWorkout, onStats, onProfile, startTime, onDiscardW
                 </h1>
                 <ProfileButton onClick={onProfile}></ProfileButton>
             </header>
-            <h2 className="section-title">Gyors kezdés</h2>
+            <h2 className="section-title">Quick start</h2>
             <div className="home-screen__actions">
-                <MenuButton icon="add" variant="primary" name="Edzés indítása" onClick={onWorkout}></MenuButton>
-                <MenuButton icon="bar_chart" name="Statisztika" onClick={onStats}></MenuButton>
+                <MenuButton icon="add" variant="primary" name="Start workout" onClick={onWorkout}></MenuButton>
+                <MenuButton icon="bar_chart" name="Statistics" onClick={onStats}></MenuButton>
             </div>
             {startTime !== null && <WorkoutDataPanel onBackToWorkout={onWorkout} onDiscardWorkout = {onDiscardWorkout} startTime={startTime}></WorkoutDataPanel>}
         </div>

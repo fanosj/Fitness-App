@@ -14,8 +14,8 @@ export function ConfirmDialog({
             <div className="confirm-dialog__box">
                 <p className="confirm-dialog__text">{text}</p>
                 <div className="confirm-dialog__actions">
-                    <button className="confirm-dialog__cancel" onClick={onCancel}>Nem</button>
-                    <button className="confirm-dialog__confirm" onClick={onConfirm}>Igen</button>
+                    <button className="confirm-dialog__cancel" onClick={onCancel}>No</button>
+                    <button className="confirm-dialog__confirm" onClick={onConfirm}>Yes</button>
                 </div>
             </div>
         </div>

@@ -3,11 +3,14 @@ import { SetRow } from "./SetRow";
 import "./ExerciseCard.css";
 import { format } from "./helperFunctions";
 
+// választható pihenőidők ms-ben: 0, 15 mp, 30 mp, … 5 perc
+const REST_OPTIONS = Array.from({length : 21}, (_,i) => i * 15 * 1000)
+
 export function ExerciseCard({
   workoutExercise,
   onSetChange,
-  onAdd,
-  onDelete,
+  onAddSet,
+  onDeleteSet,
   onRemoveExercise,
   onSetRestTime
 }: {
@@ -16,12 +19,11 @@ export function ExerciseCard({
     workoutExercise: WorkoutExercise,
     workoutSet: WorkoutSet,
   ) => void;
-  onAdd: (workoutExercise: WorkoutExercise) => void;
-  onDelete: (workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) => void;
+  onAddSet: (workoutExercise: WorkoutExercise) => void;
+  onDeleteSet: (workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) => void;
   onRemoveExercise: (workoutExercise: WorkoutExercise) => void;
   onSetRestTime : (workoutExercise : WorkoutExercise, time : number) => void
 }) {
-    const options = Array.from({length : 21}, (_,i) => i * 15 * 1000)
   return (
     <li className="exercise-card">
       <div className="exercise-card__header">
@@ -33,7 +35,7 @@ export function ExerciseCard({
         </h3>
         <button
           className="exercise-card__remove"
-          aria-label="Gyakorlat törlése"
+          aria-label="Remove exercise"
           onClick={() => onRemoveExercise(workoutExercise)}
         >
           <span className="icon" aria-hidden="true">
@@ -43,17 +45,17 @@ export function ExerciseCard({
       </div>
       <label className="exercise-card__rest">
         <span className="icon" aria-hidden="true">timer</span>
-        Pihenő
+        Rest
         <select className="exercise-card__rest-select" value={workoutExercise.restTime} onChange ={(e) => onSetRestTime(workoutExercise,Number(e.currentTarget.value))} >
-            {options.map(option => (
+            {REST_OPTIONS.map(option => (
                 <option key = {option} value = {option}>{format(option, false)}</option>
             ))}
         </select>
       </label>
       <div className="set-grid set-grid--head" aria-hidden="true">
-        <span>Sorozat</span>
+        <span>Set</span>
         <span>kg</span>
-        <span>Ismétlés</span>
+        <span>Reps</span>
         <span className="icon">check</span>
         <span></span>
       </div>
@@ -61,7 +63,7 @@ export function ExerciseCard({
         {workoutExercise.sets.map((set, index) => (
           <SetRow
             key={set.id}
-            onDelete={() => onDelete(workoutExercise, set)}
+            onDelete={() => onDeleteSet(workoutExercise, set)}
             set={set}
             index={index}
             onChange={(updatedSet) => onSetChange(workoutExercise, updatedSet)}
@@ -70,12 +72,12 @@ export function ExerciseCard({
       </ul>
       <button
         className="exercise-card__add-set"
-        onClick={() => onAdd(workoutExercise)}
+        onClick={() => onAddSet(workoutExercise)}
       >
         <span className="icon" aria-hidden="true">
           add
         </span>
-        Sorozat hozzáadása
+        Add set
       </button>
     </li>
   );

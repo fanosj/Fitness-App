@@ -15,7 +15,6 @@ export interface WorkoutSet {
 }
 export interface WorkoutExercise {
     id  : number;
-    //todo: store excercise id instead of the whole object
     exercise : Exercise;
     sets : WorkoutSet[];
     restTime : number;
@@ -27,7 +26,6 @@ export interface Workout {
     start : number 
 }
 export interface Point {
-    id : number;
     date : number;
     weight : number;
 }

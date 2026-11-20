@@ -18,7 +18,8 @@ export function useExercises() {
                 const library = data.results.map(toExercise)
                 setExerciseLibrary(library)
             }
-            catch {
+            catch (e) {
+                console.error(e)
                 setError(true)
             }
             finally {

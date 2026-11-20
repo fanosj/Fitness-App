@@ -15,12 +15,12 @@ export function WorkoutDataPanel({
   return (
     <div className={"workout-panel"}>
       <button className={"workout-panel__resume"} onClick={onBackToWorkout}>
-        Folyamatban lévő edzés <Timer showHour = {true} startTime={startTime}></Timer>
+        Workout in progress <Timer showHour = {true} startTime={startTime}></Timer>
       </button>
       <button className={"workout-panel__discard"} onClick={() => setIsDialogOpen(true)}>
-        Edzés elvetése
+        Discard workout
       </button>
-      {isDialogOpen && <ConfirmDialog text = "Biztosan elveted az edzést?" onCancel={() => setIsDialogOpen(false)} onConfirm={() => {setIsDialogOpen(false); onDiscardWorkout()}}></ConfirmDialog>}
+      {isDialogOpen && <ConfirmDialog text = "Are you sure you want to discard this workout?" onCancel={() => setIsDialogOpen(false)} onConfirm={() => {setIsDialogOpen(false); onDiscardWorkout()}}></ConfirmDialog>}
     </div>
   );
 }

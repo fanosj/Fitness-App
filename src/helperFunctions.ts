@@ -28,7 +28,6 @@ export function getPointsForExercise(id: number, workoutList: Workout[]) :Point[
         ?.sets.map((set) => set.weight);
       if (found !== undefined && found.length > 0) {
         return {
-          id: Date.now(),
           date: workout.start,
           weight: Math.max(...found),
         };
@@ -43,8 +42,8 @@ export function includesOne(list1 : string[], list2 : string[]) : boolean {
 }
 export function bmiType( bmi : number) : string {
   if(bmi === 0) return ""
-  if(bmi < 18.5) return "sovány"
-  if(bmi < 25.0) return "normál"
-  if(bmi < 30.0) return "túlsúlyos"
-  else return "elhízott"
+  if(bmi < 18.5) return "underweight"
+  if(bmi < 25.0) return "normal"
+  if(bmi < 30.0) return "overweight"
+  else return "obese"
  }

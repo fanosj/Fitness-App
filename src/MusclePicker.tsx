@@ -15,12 +15,12 @@ export function MusclePicker({
     <div className="muscle-picker">
       <div className="muscle-picker__sheet">
         <div className="muscle-picker__header">
-          <h2 className="muscle-picker__title">Izomcsoportok</h2>
-          <button className="muscle-picker__done" onClick={onBack}>Vissza</button>
+          <h2 className="muscle-picker__title">Muscle groups</h2>
+          <button className="muscle-picker__done" onClick={onBack}>Done</button>
         </div>
         <div className="muscle-picker__chips">
-          {muscleList.map((muscle, index) => (
-            <button className={selectedMuscles.includes(muscle) ? "muscle-picker__chip muscle-picker__chip--active" : "muscle-picker__chip"} key={index} onClick={() => onChangeList(muscle)}>
+          {muscleList.map((muscle) => (
+            <button className={selectedMuscles.includes(muscle) ? "muscle-picker__chip muscle-picker__chip--active" : "muscle-picker__chip"} key={muscle} onClick={() => onChangeList(muscle)}>
               {muscle}
             </button>
           ))}

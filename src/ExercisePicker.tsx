@@ -15,11 +15,11 @@ export function ExercisePicker({
   onSelect: (exercise: Exercise) => void;
 }) {
   const [search,setSearch] = useState<string>("")
-  const [isOpen,setIsOpen] = useState<boolean>(false)
+  const [isMusclePickerOpen,setIsMusclePickerOpen] = useState<boolean>(false)
   const [group,setGroup] = useState<string[]>([])
   const viableExercises = group.length > 0 ? exercises.filter((exercise => exercise.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()) && includesOne(exercise.muscleGroups, group))) :
   exercises.filter((exercise => exercise.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())))
-  const muscleList = [...new Set(exercises.flatMap(exercises => exercises.muscleGroups))]
+  const muscleList = [...new Set(exercises.flatMap(exercise => exercise.muscleGroups))]
 
   function changeMusclePicked (muscle : string) {
     if(group.includes(muscle)) {
@@ -30,24 +30,24 @@ export function ExercisePicker({
     }
   }
 
-  function onBack() {
-    setIsOpen(!isOpen)
+  function toggleMusclePicker() {
+    setIsMusclePickerOpen(!isMusclePickerOpen)
   }
 
   return ( 
     <div className="screen">
       <header className="screen-header">
-        <MenuButton variant="back" icon="arrow_back" name="Vissza" onClick={onClose}></MenuButton>
-        <h1 className="screen-header__title">Gyakorlat hozzáadása</h1>
+        <MenuButton variant="back" icon="arrow_back" name="Back" onClick={onClose}></MenuButton>
+        <h1 className="screen-header__title">Add exercise</h1>
       </header>
       <div className="picker-toolbar">
         <label className="picker-search">
           <span className="icon" aria-hidden="true">search</span>
-          <input className="picker-search__input" placeholder = "search for an exercise" onInput={(e) => setSearch(e.currentTarget.value)} value = {search}></input>
+          <input className="picker-search__input" placeholder = "Search exercises" onInput={(e) => setSearch(e.currentTarget.value)} value = {search}></input>
         </label>
-        <button className="picker-filter" onClick={() =>{setIsOpen(!isOpen)}}>
+        <button className="picker-filter" onClick={toggleMusclePicker}>
           <span className="icon" aria-hidden="true">filter_list</span>
-          Pick musclegroup
+          Muscle group
         </button>
       </div>
       <ul className="picker-list">
@@ -61,7 +61,7 @@ export function ExercisePicker({
           </li>
         ))}
       </ul>
-      {isOpen && <MusclePicker onBack={onBack} muscleList={muscleList} selectedMuscles={group} onChangeList={changeMusclePicked} ></MusclePicker>}
+      {isMusclePickerOpen && <MusclePicker onBack={toggleMusclePicker} muscleList={muscleList} selectedMuscles={group} onChangeList={changeMusclePicked} ></MusclePicker>}
     </div>
   );
 }

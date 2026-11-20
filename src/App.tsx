@@ -3,11 +3,11 @@ import { HomeScreen } from "./HomeScreen";
 import { WorkoutScreen } from "./WorkoutScreen";
 import { StatsScreen } from "./StatsScreen";
 import { ProfileScreen } from "./ProfileScreen";
-import { Workout, WorkoutExercise, Exercise } from "./models";
+import { Workout, WorkoutExercise } from "./models";
 import { duration } from "./helperFunctions";
 import { useLocalStorage } from "./useLocalStorage";
-import { useExercises } from "./useExercise";
-import { useRestTimer } from "./useRestTimer";
+import { useExercises } from "./useExercises";
+import { useRestAlarm } from "./useRestAlarm";
 
 type Screen = "home" | "workout" | "stats" | "profile";
 
@@ -16,12 +16,9 @@ export function App() {
   const [startTime, setStartTime] = useLocalStorage<number | null>("startTime", null)
   const [exerciseList, setExerciseList] = useLocalStorage<WorkoutExercise[]>("exerciseList", [])
   const [workoutList, setWorkoutList] = useLocalStorage<Workout[]>("workoutList", [])
-  const [restTimer, setRestTimer] = useState<number >(0)
-  const data = useExercises()
-  const exerciseLibrary : Exercise[] = data.exerciseLibrary 
-  const error : boolean = data.error
-  const isLoading : boolean= data.isLoading
-  useRestTimer(restTimer)
+  const [restEndTime, setRestEndTime] = useState<number>(0)
+  const { exerciseLibrary, isLoading, error } = useExercises()
+  useRestAlarm(restEndTime)
 
   function discardWorkout(){
     setStartTime(null);
@@ -51,16 +48,16 @@ export function App() {
       <WorkoutScreen
         exerciseList={exerciseList}
         onExerciseListChange={setExerciseList}
-        onClick={() => setScreen("home")}
+        onBack={() => setScreen("home")}
         startTime={startTime}
         onFinishWorkout={finishWorkout}
         exerciseLibrary={exerciseLibrary}
-        setRestTime={setRestTimer}
-        restTime={restTimer}
+        restEndTime={restEndTime}
+        onRestEndTimeChange={setRestEndTime}
       ></WorkoutScreen>
     ),
-    stats: <StatsScreen workoutList = {workoutList} onClick={() => setScreen("home")} exercises={exerciseLibrary}></StatsScreen>,
-    profile: <ProfileScreen onClick={() => setScreen("home")}></ProfileScreen>,
+    stats: <StatsScreen workoutList = {workoutList} onBack={() => setScreen("home")} exercises={exerciseLibrary}></StatsScreen>,
+    profile: <ProfileScreen onBack={() => setScreen("home")}></ProfileScreen>,
   };
 
   return screens[screen];
