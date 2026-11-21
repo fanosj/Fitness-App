@@ -66,17 +66,20 @@ export function ExercisePicker({
           Loading exercises...
         </p>
       )}
-      <ul className="picker-list">
-        {viableExercises.map((exercise) => (
-          <li key={exercise.id}>
-            <button className="picker-item" onClick={() => onSelect(exercise)}>
-              <span className="icon picker-item__avatar" aria-hidden="true">fitness_center</span>
-              <span className="picker-item__name">{exercise.name}</span>
-              <span className="icon picker-item__add" aria-hidden="true">add</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {viableExercises.length !== 0 ?
+        <ul className="picker-list">
+          {viableExercises.map((exercise) => (
+            <li key={exercise.id}>
+              <button className="picker-item" onClick={() => onSelect(exercise)}>
+                <span className="icon picker-item__avatar" aria-hidden="true">fitness_center</span>
+                <span className="picker-item__name">{exercise.name}</span>
+                <span className="icon picker-item__add" aria-hidden="true">add</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        : <p>There are no exercises with those specifications</p>
+      }
       {isMusclePickerOpen && <MusclePicker onBack={toggleMusclePicker} muscleList={muscleList} selectedMuscles={group} onChangeList={changeMusclePicked} ></MusclePicker>}
     </div>
   );
