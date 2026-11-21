@@ -168,3 +168,38 @@
     border: 1px solid rgba(245, 158, 11, 0.35);
     color: #fbbf24;
 }
+
+/* Számítógépen: a gyakorlatok rácsban, kártyaként (annyi oszlop, amennyi kifér) */
+@media (min-width: 900px) {
+    .picker-toolbar {
+        top: 72px; /* a nagyobb fejléc magassága */
+        margin: 0 -32px 16px;
+        padding: 4px 32px 16px;
+    }
+
+    .picker-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 10px;
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .picker-list li + li {
+        border-top: none;
+    }
+
+    .picker-item {
+        height: 100%;
+        background: var(--surface);
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        transition: border-color 0.15s, background 0.15s;
+    }
+
+    .picker-item:hover {
+        background: var(--surface-2);
+        border-color: var(--accent);
+    }
+}

@@ -116,3 +116,16 @@
 .history-item__duration .icon {
     font-size: 18px;
 }
+
+/* Számítógépen: a gyakorlatválasztó nem nyúlik végig, a korábbi edzések két oszlopban */
+@media (min-width: 900px) {
+    .stats-select {
+        max-width: 420px;
+    }
+
+    .history-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}

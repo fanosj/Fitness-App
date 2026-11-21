@@ -66,3 +66,11 @@
 .workout-panel__discard:hover {
     background: rgba(239, 68, 68, 0.14);
 }
+
+/* Számítógépen a panel olyan széles, mint a tartalom (1040px - 2×32px margó) */
+@media (min-width: 900px) {
+    .workout-panel {
+        bottom: 20px;
+        max-width: 976px;
+    }
+}

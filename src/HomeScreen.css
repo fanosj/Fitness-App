@@ -18,3 +18,24 @@
     flex-direction: column;
     gap: 10px;
 }
+
+/* Számítógépen: a két gomb egymás mellett, nagy „csempeként” */
+@media (min-width: 900px) {
+    .home-screen__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .home-screen__actions .menu-button {
+        flex-direction: column;
+        gap: 12px;
+        padding: 40px 24px;
+        border-radius: var(--radius);
+        font-size: 17px;
+    }
+
+    .home-screen__actions .menu-button .icon {
+        font-size: 40px;
+    }
+}

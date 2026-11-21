@@ -57,3 +57,13 @@
     stroke-dasharray: 4 4; /* 4 egység vonal, 4 egység szünet */
     vector-effect: non-scaling-stroke;
 }
+
+/* Számítógépen a grafikon ne legyen túl magas: a 2:1 arányú rajz
+   széles ablakban több száz pixel magas lenne. A rajz a kártyán belül középre kerül. */
+@media (min-width: 900px) {
+    .progress-chart {
+        width: 100%;
+        max-height: 380px;
+        padding: 24px;
+    }
+}

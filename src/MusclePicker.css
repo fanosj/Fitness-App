@@ -101,3 +101,18 @@
     from { transform: translateY(40px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
 }
+
+/* Számítógépen nem alulról csúszik fel, hanem középen nyílik, mint egy párbeszédablak */
+@media (min-width: 900px) {
+    .muscle-picker {
+        align-items: center;
+        padding: 24px;
+    }
+
+    .muscle-picker__sheet {
+        max-height: 80vh;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+}

@@ -113,3 +113,28 @@
     line-height: 1;
     font-feature-settings: "liga";
 }
+
+/* Számítógépen: a gyakorlat-kártyák két oszlopban, az „Új gyakorlat”
+   gomb nem nyúlik végig a teljes szélességen */
+@media (min-width: 900px) {
+    .workout-screen__finish {
+        padding: 10px 22px;
+        font-size: 15px;
+    }
+
+    .workout-screen__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start; /* egy rövid kártya ne nyúljon meg a mellette lévő hosszú miatt */
+        gap: 16px;
+    }
+
+    .workout-screen__add {
+        max-width: 360px;
+        margin: 24px auto 0;
+    }
+
+    .rest-timer {
+        bottom: 32px;
+    }
+}

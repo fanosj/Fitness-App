@@ -249,3 +249,10 @@
     background: var(--surface-2);
     color: var(--text);
 }
+
+/* Számítógépen kicsit tágasabb kártya */
+@media (min-width: 900px) {
+    .exercise-card {
+        padding: 18px;
+    }
+}

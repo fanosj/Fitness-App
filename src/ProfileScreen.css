@@ -129,3 +129,12 @@
 .profile-bmi__type:empty {
     display: none;
 }
+
+/* Számítógépen: a két mérési adat egymás mellett */
+@media (min-width: 900px) {
+    .profile-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+}
