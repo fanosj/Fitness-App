@@ -5,6 +5,7 @@ import { Exercise, LibraryStatus, Workout } from "./models";
 import { ProgressChart } from "./ProgressChart";
 import "./StatsScreen.css";
 import { ExercisePicker } from "./ExercisePicker";
+import { WorkoutHistoryList } from "./WorkoutHistoryList";
 
 export function StatsScreen({
   onBack,
@@ -70,27 +71,7 @@ export function StatsScreen({
           <p>No finished workouts yet</p>
         </div>
       ) : (
-        <ul className="history-list">
-          {workoutList.map((workout, index) => (
-            <li className="history-item" key={workout.id}>
-              <span className="icon history-item__icon" aria-hidden="true">
-                event
-              </span>
-              <div className="history-item__body">
-                <span className="history-item__title">Workout {index + 1}</span>
-                <span className="history-item__meta">
-                  {new Date(workout.start).toLocaleString("en-GB")}
-                </span>
-              </div>
-              <span className="history-item__duration">
-                <span className="icon" aria-hidden="true">
-                  timer
-                </span>
-                {format(workout.duration, true)}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <WorkoutHistoryList workoutList={workoutList}></WorkoutHistoryList>
       )}
       {isPickerOpen && (
         <div className="stats-picker-overlay">

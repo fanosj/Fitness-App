@@ -38,8 +38,7 @@ export function getPointsForExercise(id: number, workoutList: Workout[]) :Point[
     .filter((point) => point !== undefined);
 }
 export function includesOne(list1 : string[], list2 : string[]) : boolean {
-  const states : boolean[] =list1.map(item => list2.includes(item))
-  return states.includes(true)
+  return list1.some(item => list2.includes(item))
 }
 export function bmiType( bmi : number) : string {
   if(bmi === 0) return ""

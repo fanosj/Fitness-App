@@ -81,7 +81,7 @@ export function App() {
         workoutList={workoutList}
         onBack={() => setScreen("home")}
         exercises={exerciseLibrary}
-        status = {status}
+        status={status}
       ></StatsScreen>
     ),
     profile: <ProfileScreen onBack={() => setScreen("home")}></ProfileScreen>,

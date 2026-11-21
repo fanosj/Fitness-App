@@ -37,10 +37,10 @@ export function WorkoutScreen({
   const texts = {
   valid: "Are you sure you want to finish this workout?",
   empty: "You cannot finish a workout without exercises",
-  unfinished: "You have unfinished sets, finish or delete them",
+  unfinished: "You have unfinished sets or 0 reps recorded for an exercise, finish or delete them",
   };
   const currentText = 
-    exerciseList.some((exercise) => exercise.sets.some((set) => !set.done)) ? "unfinished"
+    exerciseList.some((exercise) => exercise.sets.some((set) => (!set.done) || set.reps === 0)) ? "unfinished"
     : exerciseList.length === 0 ? "empty"
     : "valid";
 

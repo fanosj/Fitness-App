@@ -6,7 +6,13 @@ export function useLocalStorage<T>(key : string, initialValue : T){
         if(myItem === null) {
             return initialValue;
         }
-        return JSON.parse(myItem)
+        try {
+          return JSON.parse(myItem)  
+        }
+        catch(e) {
+            console.warn("Wrong format for the local storage, using backup now")
+            return initialValue
+        }
     })
     useEffect(() => {
     localStorage.setItem(key, JSON.stringify(value))
