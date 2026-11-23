@@ -6,8 +6,8 @@ import { MusclePicker } from "./MusclePicker";
 import { includesOne } from "./helperFunctions";
 
 /**
- * Ebben a komponensben történik a feladatok kiválasztása, ha választunk akkor ez adja vissza
- * a kiválasztott feladatot
+ * Ebben a komponensben történik a feladatok kiválasztása, ha választunk akkor meghívja az onSelect-et
+ * a kiválasztott feladattal
  */
 export function ExercisePicker({
   /**A meglévő feladatok*/

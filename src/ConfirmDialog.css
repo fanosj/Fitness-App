@@ -1,8 +1,7 @@
-/* Overlay: az egész képernyőt lefedi, így a mögötte lévő gombok nem kattinthatók */
 .confirm-dialog {
     position: fixed;
-    inset: 0; /* top, right, bottom, left: 0 egyszerre */
-    z-index: 100; /* minden más fölé kerüljön, a workout-panel fölé is */
+    inset: 0;
+    z-index: 100; /* mindennek a tetejére */
 
     display: flex;
     align-items: center;
@@ -13,7 +12,6 @@
     backdrop-filter: blur(4px);
 }
 
-/* A középen lévő doboz */
 .confirm-dialog__box {
     width: 100%;
     max-width: 360px;
@@ -32,7 +30,6 @@
     text-align: center;
 }
 
-/* A két gomb egymás mellett, egyforma szélességben */
 .confirm-dialog__actions {
     display: flex;
     gap: 8px;
@@ -48,7 +45,6 @@
     font-weight: 600;
 }
 
-/* Mégse: semleges, szürke */
 .confirm-dialog__cancel {
     background: var(--surface-2);
     color: var(--text);
@@ -58,7 +54,7 @@
     background: var(--surface-3);
 }
 
-/* Egygombos (csak tájékoztató) dialógus: a gomb itt nyugtázás, nem „Mégse” → kék */
+/* egygombos dialógus (isAlert): kék OK gomb */
 .confirm-dialog__cancel:only-child {
     background: var(--accent);
     color: #ffffff;
@@ -68,7 +64,6 @@
     background: var(--accent-hover);
 }
 
-/* Igen: piros, mert visszafordíthatatlan művelet */
 .confirm-dialog__confirm {
     background: var(--danger);
     color: #ffffff;

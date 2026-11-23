@@ -1,5 +1,3 @@
-/* A képernyő aljához tapadó doboz, a két gomb egy sorban.
-   left + right + max-width + margin: auto → széles kijelzőn középre kerül */
 .workout-panel {
     position: fixed;
     left: 12px;
@@ -20,7 +18,6 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Bal oldali, széles gomb: kitölti a maradék helyet, beleolvad a dobozba */
 .workout-panel__resume {
     flex: 1;
 
@@ -42,15 +39,13 @@
     background: var(--surface-3);
 }
 
-/* A Timer által kiírt idő: nagyobb, kék */
 .workout-panel__resume span {
     color: var(--accent);
     font-size: 20px;
     font-weight: 700;
-    font-variant-numeric: tabular-nums; /* ne ugráljon a szélessége, ahogy változnak a számjegyek */
+    font-variant-numeric: tabular-nums; /* ne ugráljon a szélesség */
 }
 
-/* Jobb oldali, kisebb, piros gomb */
 .workout-panel__discard {
     flex-shrink: 0;
 
@@ -67,7 +62,7 @@
     background: rgba(239, 68, 68, 0.14);
 }
 
-/* Számítógépen a panel olyan széles, mint a tartalom (1040px - 2×32px margó) */
+/* számítógépes nézet */
 @media (min-width: 900px) {
     .workout-panel {
         bottom: 20px;

@@ -16,8 +16,8 @@ type Screen = "home" | "workout" | "stats" | "profile";
 /**
  * Az App-on keresztül fut az egész applikáció, ezt adja át a render is az index.tsx-ben
  * Itt tárolódik a megjelenítendő képernyő, az edzés kezdete(ha éppen van egy), maga az edzés
- * a hozzá tartozó adatokkal, az eddigi edzések, és az edzések könyvtára is, valamint az időzítő
- * kezdetének ideje is. 
+ * a hozzá tartozó adatokkal, az eddigi edzések, és az edzések könyvtára is, valamint a pihenő
+ * időzítő lejárásának ideje is.
  * Ezen keresztül lépkedünk a különböző részein az appnak, mint az edzés vagy statisztika vagy a profil
  */
 export function App() {
@@ -38,7 +38,7 @@ export function App() {
     "workoutList",
     [],
   );
-  /**Az időzítő kezdeti ideje */
+  /**Az időzítő lejárásának ideje ms-ben, ha 0 akkor nincs pihenő */
   const [restEndTime, setRestEndTime] = useState<number>(0);
   /**A feladatok könyvtára, amiben benne vannak az elérhető feladatok */
   const { exerciseLibrary, status } = useExercises();

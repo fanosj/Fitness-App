@@ -1,5 +1,3 @@
-/* Gyakorlatválasztó gomb: úgy néz ki, mint egy legördülő mező
-   (ikon + felirat + lefelé nyíl a jobb szélen) */
 .stats-select {
     display: flex;
     align-items: center;
@@ -20,7 +18,6 @@
     border-color: var(--accent);
 }
 
-/* Kék, kerek ikon, mint a korábbi edzéseknél */
 .stats-select__icon {
     display: flex;
     align-items: center;
@@ -40,8 +37,7 @@
     font-weight: 600;
 }
 
-/* A gyakorlatválasztó teljes képernyős rétegként nyílik meg a statisztika fölött.
-   Saját görgetése van, így a mögötte lévő oldal nem mozdul. */
+/* a választó teljes képernyőn nyílik meg a statisztika fölött */
 .stats-picker-overlay {
     position: fixed;
     inset: 0;
@@ -56,7 +52,6 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Korábbi edzések: kártyák egymás alatt */
 .history-list {
     display: flex;
     flex-direction: column;
@@ -73,7 +68,6 @@
     border-radius: var(--radius);
 }
 
-/* Kék, kerek naptár ikon */
 .history-item__icon {
     display: flex;
     align-items: center;
@@ -103,7 +97,6 @@
     font-size: 13px;
 }
 
-/* Időtartam a jobb oldalon, kis óra ikonnal */
 .history-item__duration {
     display: flex;
     align-items: center;
@@ -117,7 +110,7 @@
     font-size: 18px;
 }
 
-/* Számítógépen: a gyakorlatválasztó nem nyúlik végig, a korábbi edzések két oszlopban */
+/* számítógépes nézet */
 @media (min-width: 900px) {
     .stats-select {
         max-width: 420px;

@@ -1,8 +1,4 @@
-/* ==========================================================
-   Közös alapok: színek, betűk, ikonok, képernyő-váz
-   A színeket változókban tároljuk, így egy helyen átírhatók.
-   ========================================================== */
-
+/* színek, hogy egy helyen lehessen átírni */
 :root {
 	--bg: #0e0e10;            /* oldal háttere */
 	--surface: #1a1a1d;       /* kártyák */
@@ -63,8 +59,7 @@ p {
 	margin: 0;
 }
 
-/* ---------- Ikonok (Material Symbols) ----------
-   Használat: <span className="icon">add</span>  → a szóból ikon lesz */
+/* <span className="icon">add</span> -> ikon lesz belőle */
 .icon {
 	font-family: "Material Symbols Rounded";
 	font-weight: normal;
@@ -83,15 +78,13 @@ p {
 	font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
-/* ---------- Képernyő-váz ---------- */
 .screen {
 	max-width: 560px;
 	min-height: 100vh;
 	margin: 0 auto;
-	padding: 0 16px 112px; /* alul hely a lebegő edzés-panelnek */
+	padding: 0 16px 112px; /* hely a lebegő panelnek */
 }
 
-/* Fejléc: vissza gomb + cím + (opcionális) jobb oldali gomb */
 .screen-header {
 	position: sticky;
 	top: 0;
@@ -118,7 +111,6 @@ p {
 	text-overflow: ellipsis;
 }
 
-/* Kis szürke szekciócím, pl. „Korábbi edzések” */
 .section-title {
 	margin: 24px 0 10px;
 	color: var(--text-muted);
@@ -128,7 +120,6 @@ p {
 	text-transform: uppercase;
 }
 
-/* Üres állapot: nagy ikon + szöveg középen */
 .empty-state {
 	display: flex;
 	flex-direction: column;
@@ -147,11 +138,7 @@ p {
 	color: var(--surface-3);
 }
 
-/* ==========================================================
-   Számítógépes nézet (900px-nél szélesebb ablak)
-   Telefonon semmi nem változik; széles képernyőn szélesebb
-   a tartalom, nagyobb a margó, a listák több oszlopba rendeződnek.
-   ========================================================== */
+/* számítógépes nézet */
 @media (min-width: 900px) {
 	.screen {
 		max-width: 1040px;
@@ -172,7 +159,6 @@ p {
 		margin: 32px 0 12px;
 	}
 
-	/* Egérrel használva látszódjon, melyik elemen van a billentyűzet-fókusz */
 	button:focus-visible,
 	select:focus-visible {
 		outline: 2px solid var(--accent);

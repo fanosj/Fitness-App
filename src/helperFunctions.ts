@@ -36,7 +36,7 @@ export function format(duration: number, showHour : boolean) {
 }
 
 /**
- * a formatduration-nek a kiegészítése, hogy ne kelljen helyben kivonni egymásból a startTime-ot és endTime-ot
+ * a format-nak a kiegészítése, hogy ne kelljen helyben kivonni egymásból a startTime-ot és endTime-ot
  * @param startTime - idő ms-ben
  * @param endTime - idő ms-ben
  * @param showHour - mutasson-e órát is vagy sem

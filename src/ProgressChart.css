@@ -1,4 +1,3 @@
-/* A grafikon "kártyája": ugyanolyan, mint a többi kártya */
 .progress-chart {
     display: block;
     box-sizing: border-box;
@@ -6,24 +5,21 @@
     background: var(--surface);
     border-radius: var(--radius);
 
-    /* a vászon szélén futó vonal ne vágódjon le félig */
+    /* a szélső pont ne vágódjon le */
     overflow: visible;
 }
 
-/* Maga a vonal */
 .progress-chart__line {
     fill: none;
     stroke: var(--accent);
     stroke-width: 3px;
-    stroke-linejoin: round; /* lekerekített töréspontok */
-    stroke-linecap: round; /* lekerekített végek */
+    stroke-linejoin: round;
+    stroke-linecap: round;
 
-    /* a vonal vastagsága ne nőjön/zsugorodjon az ablakmérettel */
+    /* ne vastagodjon a vonal ha nagyobb a grafikon */
     vector-effect: non-scaling-stroke;
 }
 
-/* A pöttyök az egyes edzéseknél: kék kitöltés, a kártya színével megegyező
-   körvonal, így úgy tűnik, mintha "kivágnák" a vonalat maguk körül */
 .progress-chart__point {
     fill: var(--accent);
     stroke: var(--surface);
@@ -31,7 +27,6 @@
     vector-effect: non-scaling-stroke;
 }
 
-/* Az "nincs elég adat" szöveg */
 .progress-chart__empty {
     padding: 32px 16px;
     color: var(--text-muted);
@@ -40,26 +35,22 @@
     border-radius: var(--radius);
 }
 
-/* Tengelyfeliratok (dátumok, súlyok): kicsi, halványszürke szöveg.
-   A font-size itt viewBox-egységben értendő (a 300x150-es rajzhoz képest),
-   ezért kell ilyen kicsi szám. */
+/* a font-size itt viewBox egységben van (300x150), ezért ilyen kicsi */
 .progress-chart__label {
     fill: var(--text-muted);
     font-size: 8px;
     font-family: inherit;
-    dominant-baseline: middle; /* az y a szöveg közepére essen, ne az aljára */
+    dominant-baseline: middle;
 }
 
-/* Vízszintes rácsvonalak a súlyértékeknél: halvány, szaggatott */
 .progress-chart__grid {
     stroke: var(--surface-3);
     stroke-width: 1px;
-    stroke-dasharray: 4 4; /* 4 egység vonal, 4 egység szünet */
+    stroke-dasharray: 4 4;
     vector-effect: non-scaling-stroke;
 }
 
-/* Számítógépen a grafikon ne legyen túl magas: a 2:1 arányú rajz
-   széles ablakban több száz pixel magas lenne. A rajz a kártyán belül középre kerül. */
+/* számítógépes nézet */
 @media (min-width: 900px) {
     .progress-chart {
         width: 100%;

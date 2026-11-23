@@ -1,8 +1,6 @@
 import { Exercise} from "./models";
 
-/**Ez a backup library, ha nem sikerült az api kérés vagy éppen tart még, vagy bármilyen probléma keletkezik a
- * local storage-dzsal
- */
+/**Ez a backup library, ha nem sikerült az api kérés (error státusz) akkor ez jelenik meg */
 export const defaultExerciseLibrary : Exercise[] = [
       {
     id: 73,

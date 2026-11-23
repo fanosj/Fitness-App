@@ -2,7 +2,8 @@ import { Exercise } from "./models"
 /**
  * Itt kérjük le a wger api-tól a feladatokat, ami jelenleg hardcoded 1000 (jelenleg 1000 alatti feladat van összesen
  * és egy ideje nem frissült, szóval friss, de később átírható hogy api kérésből legyen hány feladat érhető el és annyit kér le)
- * @returns A lekért feladatok json-ben
+ * @returns A lekért feladatok ApiResponse objektumként
+ * @throws Error ha nem ok a válasz
  */
 export async function loadExercises() : Promise<ApiResponse>{
     const response = await fetch("https://wger.de/api/v2/exerciseinfo/?limit=1000")
@@ -71,7 +72,7 @@ interface ApiThumbnail {
 /**
  * Megkap egy apiExercise-ot, majd sima Exercise-szá alakítja, figyelve hogy vannak olyan adatok amikről nem biztos, hogy megvannak
  * és jelenleg az angol nyelvű változat van hard code-olva bele 
- * @param apiExercise a lekérendő feladat
+ * @param apiExercise - az api-tól kapott feladat
  * @returns Exercise típusú feladat 
  */
 export function toExercise(apiExercise : ApiExercise): Exercise{

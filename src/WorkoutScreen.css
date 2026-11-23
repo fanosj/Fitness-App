@@ -1,4 +1,3 @@
-/* „Befejezés” gomb a fejléc jobb oldalán: kék, kicsi (mint a Hevy „Finish”) */
 .workout-screen__finish {
     flex-shrink: 0;
     padding: 8px 16px;
@@ -14,7 +13,6 @@
     background: var(--accent-hover);
 }
 
-/* Időtartam sáv a fejléc alatt */
 .workout-screen__stats {
     display: flex;
     align-items: center;
@@ -31,7 +29,6 @@
     flex: 1;
 }
 
-/* A Timer által kiírt idő */
 .workout-screen__stats > span:last-child {
     color: var(--accent);
     font-size: 18px;
@@ -39,7 +36,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* A gyakorlat-kártyák egymás alatt */
 .workout-screen__list {
     display: flex;
     flex-direction: column;
@@ -50,11 +46,6 @@
     margin-top: 16px;
 }
 
-/* ---------- Pihenő visszaszámláló ----------
-   Lebegő kék kapszula a képernyő alján, középen.
-   Ha a Timer nem jelenít meg semmit (nincs pihenő), nincs közvetlen
-   <span> gyerek a dobozban (a törlés gomb ikonja a gombon BELÜL van,
-   az nem közvetlen gyerek) → a :has() szabály elrejti a dobozt. */
 .rest-timer {
     position: fixed;
     left: 50%;
@@ -73,21 +64,21 @@
     color: #ffffff;
     font-size: 20px;
     font-weight: 700;
-    font-variant-numeric: tabular-nums; /* ne ugráljon a szélesség, ahogy változnak a számjegyek */
+    font-variant-numeric: tabular-nums; /* ne ugráljon a szélesség */
 }
 
+/* ha nincs pihenő a Timer nem ír ki semmit, így eltűnik a doboz */
 .rest-timer:not(:has(> span)) {
     display: none;
 }
 
-/* Kis kör alakú „mégse” gomb a kapszula jobb szélén */
 .rest-timer button {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 32px;
     height: 32px;
-    margin-right: -10px; /* a kapszula jobb paddingjébe lóg, így szimmetrikusabb */
+    margin-right: -10px;
     padding: 0;
     background: rgba(255, 255, 255, 0.18);
     border: none;
@@ -104,7 +95,7 @@
     font-size: 18px;
 }
 
-/* Óra ikon a szám előtt: CSS-ből jön, hogy a doboz tényleg üres lehessen, ha nincs Timer */
+/* ikon css-ből, különben a doboz sosem lenne üres */
 .rest-timer::before {
     content: "timer";
     font-family: "Material Symbols Rounded";
@@ -114,8 +105,7 @@
     font-feature-settings: "liga";
 }
 
-/* Számítógépen: a gyakorlat-kártyák két oszlopban, az „Új gyakorlat”
-   gomb nem nyúlik végig a teljes szélességen */
+/* számítógépes nézet */
 @media (min-width: 900px) {
     .workout-screen__finish {
         padding: 10px 22px;
@@ -125,7 +115,7 @@
     .workout-screen__list {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start; /* egy rövid kártya ne nyúljon meg a mellette lévő hosszú miatt */
+        align-items: start; /* rövid kártya ne nyúljon meg */
         gap: 16px;
     }
 
