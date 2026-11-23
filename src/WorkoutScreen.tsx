@@ -38,8 +38,8 @@ export function WorkoutScreen({
   valid: "Are you sure you want to finish this workout?",
   empty: "You cannot finish a workout without exercises",
   unfinished: "You have unfinished sets, finish or delete them",
-  nosets: "One or more exercises have 0 sets recorded in them, delete is or add one",
-  notvalid: "One or more sets have a nonvalid input for weight or reps, fix them before finishing"
+  nosets: "One or more exercises have 0 sets recorded in them, delete it or add one",
+  notvalid: "One or more sets have an invalid input for weight or reps, fix them before finishing"
   };
   const currentText = 
     exerciseList.some((exercise) => exercise.sets.some((set) => (!set.done))) ? "unfinished"

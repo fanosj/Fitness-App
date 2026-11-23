@@ -4,15 +4,22 @@ import "./ExerciseCard.css";
 import { format } from "./helperFunctions";
 
 // választható pihenőidők ms-ben: 0, 15 mp, 30 mp, … 5 perc
-const REST_OPTIONS = Array.from({length : 21}, (_,i) => i * 15 * 1000)
+const REST_OPTIONS = Array.from({ length: 21 }, (_, i) => i * 15 * 1000);
 
+/**Ez a komponens jeleníti meg az edzésben szereplő egy feladat sorozatait és minden egyéb információját */
 export function ExerciseCard({
+  /**Ezt a kapott WorkoutExercise-ot fogja megjeleníteni */
   workoutExercise,
+  /**Ez hívódik meg ha változtatunk a sorozaton*/
   onSetChange,
+  /**Ez hívódik meg ha hozzáadunk egy sorozatot */
   onAddSet,
+  /**Ez hívódik meg ha kitörlünk egy sorozatot */
   onDeleteSet,
+  /**Ez hívódik meg ha kitöröljük az adott feladatot teljesen*/
   onRemoveExercise,
-  onSetRestTime
+  /**Ezzel állítható be a pihenőidő */
+  onSetRestTime,
 }: {
   workoutExercise: WorkoutExercise;
   onSetChange: (
@@ -20,9 +27,12 @@ export function ExerciseCard({
     workoutSet: WorkoutSet,
   ) => void;
   onAddSet: (workoutExercise: WorkoutExercise) => void;
-  onDeleteSet: (workoutExercise: WorkoutExercise, workoutSet: WorkoutSet) => void;
+  onDeleteSet: (
+    workoutExercise: WorkoutExercise,
+    workoutSet: WorkoutSet,
+  ) => void;
   onRemoveExercise: (workoutExercise: WorkoutExercise) => void;
-  onSetRestTime : (workoutExercise : WorkoutExercise, time : number) => void
+  onSetRestTime: (workoutExercise: WorkoutExercise, time: number) => void;
 }) {
   return (
     <li className="exercise-card">
@@ -44,12 +54,25 @@ export function ExerciseCard({
         </button>
       </div>
       <label className="exercise-card__rest">
-        <span className="icon" aria-hidden="true">timer</span>
+        <span className="icon" aria-hidden="true">
+          timer
+        </span>
         Rest
-        <select className="exercise-card__rest-select" value={workoutExercise.restTime} onChange ={(e) => onSetRestTime(workoutExercise,Number(e.currentTarget.value))} >
-            {REST_OPTIONS.map(option => (
-                <option key = {option} value = {option}>{option === 0 ? "Off" : format(option, false)}</option>
-            ))}
+        <select
+          className="exercise-card__rest-select"
+          value={workoutExercise.restTime}
+          //jelenlegi kiválasztott értékre kerül a restTime
+          onChange={(e) =>
+            onSetRestTime(workoutExercise, Number(e.currentTarget.value))
+          }
+        >
+          {
+            // Kis szépítés, ha 0 a restTime akkor Off-ot ír
+          REST_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option === 0 ? "Off" : format(option, false)}
+            </option>
+          ))}
         </select>
       </label>
       <div className="set-grid set-grid--head" aria-hidden="true">
