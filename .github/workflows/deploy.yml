@@ -33,3 +33,4 @@ jobs:
             ghcr.io/fanosj/fitness-app:latest 
             ghcr.io/fanosj/fitness-app:${{ github.sha }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          platforms: linux/amd64,linux/arm64
